@@ -1,8 +1,17 @@
 {
   "created_at": "2026-07-02",
   "jurisdiction": "be",
+  "snapshot_status": {
+    "status": "stale",
+    "inventory_as_of": "2026-07-04",
+    "note": "The inventory figures and statuses date to July 4, 2026. They do not track the axiom-oracles EUROMOD BE_2025 comparisons, including comparisons that axiom-oracles committed before that date. For current results by policy, read the axiom-oracles conformance scoreboard, which scripts/conformance_scoreboard.py in axiom-oracles generates from committed comparison reports. The scoreboard counts EUROMOD BE_2025 policies, such as tscee_be, while the coverage_summary in this file counts EUROMOD output variables, such as tscee_s, so the two counts do not match one to one.",
+    "current_results": [
+      "https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/conformance/scoreboard.json",
+      "https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/conformance/detail/be.json"
+    ]
+  },
   "purpose": "Coverage inventory for the EUROMOD Belgium BE_2025 model surface against Belgium RuleSpec. EUROMOD is an executable comparison oracle, not legal authority; statutory and regulatory RuleSpec modules must still cite upstream Belgian law.",
-  "coverage_claim": "Current Axiom coverage is four EUROMOD-facing output concepts: employee SSC tscee_s is live-verified for the regular worker statutory slice; employer SSC tscer_s has an official ONSS 2025 ordinary private-sector commercial employer RuleSpec target pending oracle discrepancy classification; PIT tin_s has a composed single-worker pilot that nets ordinary employee SSC before Article 51 forfait expenses and computes Article 289ter/1 work-bonus credit amounts from the encoded ONSS January and February-onward 2025 work-bonus A/B reduction for the full-year equal-month worker slice; Flemish jobbonus bwkrg_s now has a statutory 2025 RuleSpec target pending live EUROMOD comparison. The broader BE_2025 model has 43 policy nodes and is not yet covered end-to-end.",
+  "coverage_claim": "The July 4, 2026 inventory tracked four EUROMOD-facing output concepts: employee SSC tscee_s was live-verified for the regular worker statutory slice; employer SSC tscer_s had an official ONSS 2025 ordinary private-sector commercial employer RuleSpec target pending oracle discrepancy classification; PIT tin_s had a composed single-worker pilot that netted ordinary employee SSC before Article 51 forfait expenses and computed Article 289ter/1 work-bonus credit amounts from the encoded ONSS January and February-onward 2025 work-bonus A/B reduction for the full-year equal-month worker slice; Flemish jobbonus bwkrg_s had a statutory 2025 RuleSpec target pending live EUROMOD comparison. The inventory counted 43 policy nodes in the broader BE_2025 model and did not cover the model end-to-end.",
   "source_artifacts": [
     {
       "kind": "euromod_country_model",

@@ -1297,6 +1297,12 @@ def test_euromod_inventory_tracks_current_pilot_oracle_scope() -> None:
     assert coverage["coverage_summary"]["rule_percentage"] is None
     assert coverage["coverage_summary"]["full_household_disposable_income_parity"] is False
     assert coverage["coverage_summary"]["live_verified_oracle_output_targets"] == 1
+    assert coverage["snapshot_status"]["status"] == "stale"
+    assert coverage["snapshot_status"]["inventory_as_of"] == "2026-07-04"
+    assert coverage["snapshot_status"]["current_results"] == [
+        "https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/conformance/scoreboard.json",
+        "https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/conformance/detail/be.json",
+    ]
     assert outputs["tscee_s"]["status"] == (
         "live_oracle_verified_for_regular_worker_statutory_slice"
     )
