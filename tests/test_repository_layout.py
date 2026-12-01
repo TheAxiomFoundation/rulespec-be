@@ -5,17 +5,27 @@ import re
 import shutil
 import subprocess
 import tomllib
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 import yaml
 
+from scripts.export_openfisca_parameters import (
+    ATOMIC_CONTENT_DIRS,
+    CANONICAL_CONTENT_DIRS,
+    SIMPLE_NUMERIC_FORMULA_RE,
+    excerpt_contains_formula_value,
+    iter_rulespec_files,
+    jurisdiction_dirs,
+    proof_atom_anchor_text,
+    proof_atoms,
+    rulespec_content_roots,
+    text_number_values,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
-JURISDICTION_DIR_RE = re.compile(r"^be(?:-[a-z0-9]+)*$")
-ATOMIC_CONTENT_DIRS = ("legislation", "policies", "regulations", "statutes")
-CANONICAL_CONTENT_DIRS = (*ATOMIC_CONTENT_DIRS, "programs")
 APPLIED_ENCODING_MANIFEST_SCHEMA = "axiom-encode/applied-rulespec/v5"
 CORPUS_CITATION_PATH_RE = re.compile(
     r"^be(?:-[a-z]{2,4})?/(?:guidance|regulation|statute)"
@@ -80,11 +90,6 @@ STRUCTURAL_PARAMETER_NAME_TOKENS = (
     "source",
     "denominator",
 )
-NUMERIC_TEXT_RE = re.compile(
-    r"(?<![\w.,])(?:[-+]\s*)?(?:\d+(?:[ .\u00a0]\d{3})+|\d+)(?:\s*[,.]\s*\d+)?\s*(?:%|p\.c\.|pc|pour cent|procent|EUR|euros?)?(?![\w.,])",
-    flags=re.IGNORECASE,
-)
-SIMPLE_NUMERIC_FORMULA_RE = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
 FORMULA_PROOF_PATH_RE = re.compile(r"^versions\[(\d+)\]\.formula$")
 # A parameter *table* stores its policy numbers under `versions[i].values`, not
 # a scalar `versions[i].formula`, so its proof atom anchors the table location.
@@ -92,92 +97,6 @@ FORMULA_PROOF_PATH_RE = re.compile(r"^versions\[(\d+)\]\.formula$")
 # base proof validator enforces (axiom-encode#1032); accepting it here lets a
 # single table atom satisfy both strict gates.
 VALUES_PROOF_PATH_RE = re.compile(r"^versions\[(\d+)\]\.values$")
-FRENCH_NUMBER_WORD_VALUES = {
-    "un": Decimal("1"),
-    "une": Decimal("1"),
-    "deux": Decimal("2"),
-    "trois": Decimal("3"),
-    "quatre": Decimal("4"),
-    "cinq": Decimal("5"),
-    "six": Decimal("6"),
-    "sixième": Decimal("6"),
-    "sept": Decimal("7"),
-    "huit": Decimal("8"),
-    "neuf": Decimal("9"),
-    "dix": Decimal("10"),
-    "onze": Decimal("11"),
-    "douze": Decimal("12"),
-    "douzième": Decimal("12"),
-    "douzièmes": Decimal("12"),
-    "treize": Decimal("13"),
-    "quatorze": Decimal("14"),
-    "quinze": Decimal("15"),
-    "seize": Decimal("16"),
-    "dix-sept": Decimal("17"),
-    "dix sept": Decimal("17"),
-    "dix-huit": Decimal("18"),
-    "dix huit": Decimal("18"),
-    "dix-neuf": Decimal("19"),
-    "dix neuf": Decimal("19"),
-    "vingt": Decimal("20"),
-    "vingt-cinq": Decimal("25"),
-    "trente": Decimal("30"),
-    "quarante": Decimal("40"),
-    "cinquante": Decimal("50"),
-    "soixante": Decimal("60"),
-    "quart": Decimal("0.25"),
-    "quatre cents": Decimal("400"),
-    "huit cents": Decimal("800"),
-    "moitié": Decimal("0.5"),
-}
-DUTCH_NUMBER_WORD_VALUES = {
-    "nul": Decimal("0"),
-    "twee": Decimal("2"),
-    "drie": Decimal("3"),
-    "vier": Decimal("4"),
-    "vijf": Decimal("5"),
-    "zes": Decimal("6"),
-    "zeven": Decimal("7"),
-    "acht": Decimal("8"),
-    "negen": Decimal("9"),
-    "tien": Decimal("10"),
-    "elf": Decimal("11"),
-    "twaalf": Decimal("12"),
-    "dertien": Decimal("13"),
-    "veertien": Decimal("14"),
-    "vijftien": Decimal("15"),
-    "zestien": Decimal("16"),
-    "zeventien": Decimal("17"),
-    "achttien": Decimal("18"),
-    "negentien": Decimal("19"),
-    "twintig": Decimal("20"),
-    "vijfentwintig": Decimal("25"),
-    "dertig": Decimal("30"),
-    "veertig": Decimal("40"),
-    "vijftig": Decimal("50"),
-    "vierduizend": Decimal("4000"),
-    "opdeciem": Decimal("0.1"),
-    "gehalveerd": Decimal("0.5"),
-}
-
-
-def jurisdiction_dirs(root: Path = ROOT) -> list[Path]:
-    return sorted(
-        child
-        for child in root.iterdir()
-        if child.is_dir()
-        and JURISDICTION_DIR_RE.match(child.name)
-        and any((child / marker).is_dir() for marker in CANONICAL_CONTENT_DIRS)
-    )
-
-
-def rulespec_content_roots() -> list[Path]:
-    return [
-        jurisdiction / marker
-        for jurisdiction in jurisdiction_dirs()
-        for marker in ATOMIC_CONTENT_DIRS
-        if (jurisdiction / marker).is_dir()
-    ]
 
 
 def allowed_yaml_roots() -> set[str]:
@@ -201,15 +120,6 @@ def iter_repo_files() -> list[Path]:
     return sorted(files)
 
 
-def iter_rulespec_files() -> list[Path]:
-    files: list[Path] = []
-    for root in rulespec_content_roots():
-        files.extend(
-            path for path in root.rglob("*.yaml") if not path.name.endswith(".test.yaml")
-        )
-    return sorted(files)
-
-
 def nested_keys(value: object):
     if isinstance(value, dict):
         for key, nested in value.items():
@@ -226,17 +136,6 @@ def canonical_rule_id(path: Path, rule_name: str) -> str:
     prefix = relative.parts[0]
     target = Path(*relative.parts[1:]).with_suffix("").as_posix()
     return f"{prefix}:{target}#{rule_name}"
-
-
-def proof_atoms(rule: dict) -> list[dict]:
-    metadata = rule.get("metadata")
-    if not isinstance(metadata, dict):
-        return []
-    proof = metadata.get("proof")
-    if not isinstance(proof, dict):
-        return []
-    atoms = proof.get("atoms")
-    return atoms if isinstance(atoms, list) else []
 
 
 def is_policy_bearing_parameter(rule: dict) -> bool:
@@ -286,126 +185,6 @@ def rule_version_is_parameter_table(rule: dict, version_index: int) -> bool:
         return False
     version = versions[version_index]
     return isinstance(version, dict) and isinstance(version.get("values"), dict)
-
-
-def text_number_values(text: str) -> list[Decimal]:
-    values: list[Decimal] = []
-    for match in NUMERIC_TEXT_RE.finditer(text):
-        token = match.group().strip().replace("\u00a0", " ")
-        lower_token = token.lower()
-        is_percent = (
-            lower_token.endswith("%")
-            or lower_token.endswith("p.c.")
-            or lower_token.endswith("pc")
-            or lower_token.endswith("pour cent")
-            or lower_token.endswith("procent")
-        )
-        token = re.sub(
-            r"(?:%|p\.c\.|pc|pour cent|procent|EUR|euros?)$",
-            "",
-            token,
-            flags=re.IGNORECASE,
-        )
-        token = re.sub(r"\s+", "", token)
-        if "," in token and "." in token:
-            if token.rfind(",") > token.rfind("."):
-                token = token.replace(".", "").replace(",", ".")
-            else:
-                token = token.replace(",", "")
-        elif "," in token:
-            token = token.replace(",", ".")
-        elif re.fullmatch(r"[-+]?\d{1,3}(?:\.\d{3})+", token):
-            token = token.replace(".", "")
-        try:
-            value = Decimal(token)
-        except InvalidOperation:
-            continue
-        values.append(value)
-        # A separated hyphen is ambiguous in flattened legal text: it may be a
-        # negative sign (``- 12,5 %``) or a list/range separator
-        # (``- 33,14 %`` / ``25.000,01 - 50.000,00``). Retain both readings.
-        if value < 0:
-            values.append(abs(value))
-        if is_percent:
-            values.append(value / Decimal("100"))
-            if value < 0:
-                values.append(abs(value) / Decimal("100"))
-    # Table extraction can flatten adjacent columns into ambiguous text such as
-    # ``6 126,12`` (fiscal-power value 6, amount EUR 126.12). Preserve both
-    # column interpretations in addition to the thousands-group interpretation.
-    for match in re.finditer(
-        r"(?<![\w.,])(\d{1,3})\s+(\d{2,3}[,.]\d{2})(?![\w.,])", text
-    ):
-        values.append(Decimal(match.group(1)))
-        values.append(Decimal(match.group(2).replace(",", ".")))
-    # Effective-date parameters are proven by dates such as ``01.01.2028``.
-    for year in re.findall(r"\b\d{1,2}[./-]\d{1,2}[./-](\d{4})\b", text):
-        values.append(Decimal(year))
-    for match in re.finditer(
-        r"(?<![\w.,])(\d+(?:\s*[,.]\d+)?)\s*(?:et|à|a|-)\s*(\d+(?:\s*[,.]\d+)?)\s*%",
-        text,
-        flags=re.IGNORECASE,
-    ):
-        for token in match.groups():
-            try:
-                values.append(
-                    Decimal(token.strip().replace(" ", "").replace(",", "."))
-                    / Decimal("100")
-                )
-            except InvalidOperation:
-                continue
-    lower_text = text.lower()
-    for word_values in (FRENCH_NUMBER_WORD_VALUES, DUTCH_NUMBER_WORD_VALUES):
-        for word, value in word_values.items():
-            if re.search(rf"\b{re.escape(word)}\b", lower_text):
-                values.append(value)
-    return values
-
-
-def excerpt_contains_formula_value(
-    formula_values: list[Decimal], excerpt_values: list[Decimal], excerpt: str
-) -> bool:
-    if any(
-        formula_value == excerpt_value
-        for formula_value in formula_values
-        for excerpt_value in excerpt_values
-    ):
-        return True
-    lower_excerpt = excerpt.lower()
-    if Decimal("0") in formula_values and any(
-        marker in lower_excerpt
-        for marker in (
-            "ne devez pas payer de taxe",
-            "géén verkeersbelasting verschuldigd",
-            "geen verkeersbelasting verschuldigd",
-            "exonération",
-            "vrijgesteld",
-        )
-    ):
-        return True
-    if (
-        "%" not in excerpt
-        and "p.c." not in excerpt
-        and "pour cent" not in excerpt
-        and "procent" not in excerpt
-    ):
-        return False
-    return any(
-        Decimal("0") < formula_value < Decimal("1")
-        and formula_value * Decimal("100") == excerpt_value
-        for formula_value in formula_values
-        for excerpt_value in excerpt_values
-    )
-
-
-def proof_atom_anchor_text(source: object) -> str | None:
-    """Return the exact corpus-body excerpt for a direct proof atom."""
-    if not isinstance(source, dict):
-        return None
-    value = source.get("excerpt")
-    if isinstance(value, str) and value.strip():
-        return value
-    return None
 
 
 def module_has_source_locator(payload: object) -> bool:

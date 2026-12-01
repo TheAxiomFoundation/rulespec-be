@@ -9,6 +9,7 @@ allowed_root_directories:
   - be-dg
   - be-vlg
   - be-wal
+  - scripts
   - tests
 allowed_root_files:
   - .gitignore
@@ -51,6 +52,10 @@ path_rules:
       - "be-wal/**"
     allow_extensions:
       - ".yaml"
+  - patterns:
+      - "scripts/export_openfisca_parameters.py"
+    allow_extensions:
+      - ".py"
   - patterns:
       - "tests/**"
     allow_extensions:
