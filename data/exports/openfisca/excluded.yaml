@@ -75,24 +75,10 @@ ambiguous_excerpt:
     brussels_gift_tax_immovable_other_tax_scalar_limit_3: [0]
     brussels_gift_tax_immovable_other_tax_scalar_limit_6: [0]
   be-bru/statutes/inheritance_tax/rate_scale.yaml:
-    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit: [0]
-    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_3: [0]
-    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_6: [0]
-    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_9: [0]
-    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_12: [0]
-    brussels_inheritance_tax_sibling_tax_scalar_limit_3: [0]
-    brussels_inheritance_tax_sibling_tax_scalar_limit_6: [0]
-    brussels_inheritance_tax_sibling_tax_scalar_limit_9: [0]
-    brussels_inheritance_tax_sibling_tax_scalar_limit_12: [0]
-    brussels_inheritance_tax_sibling_tax_scalar_limit_15: [0]
     brussels_inheritance_tax_sibling_tax_scalar_limit_16: [0]
     brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit: [0]
-    brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_3: [0]
     brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_6: [0]
     brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_7: [0]
-    brussels_inheritance_tax_other_tax_scalar_limit: [0]
-    brussels_inheritance_tax_other_tax_scalar_limit_3: [0]
-    brussels_inheritance_tax_other_tax_scalar_limit_6: [0]
   be-bru/statutes/vehicle_tax/circulation_and_entry.yaml:
     brussels_circulation_tax_cv_18_fiscal_power: [0]
     brussels_circulation_tax_cv_19_fiscal_power: [0]
@@ -116,8 +102,6 @@ ambiguous_excerpt:
     flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_5: [0]
     flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_6: [0]
     flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_7: [0]
-    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_8: [0]
-    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_9: [0]
     flanders_additional_lpg_tax_low_power_amount: [0]
     flanders_additional_lpg_tax_high_power_amount: [0]
     flanders_circulation_tax_additional_lpg_amount_scalar_limit_2: [0]
@@ -142,9 +126,6 @@ ambiguous_excerpt:
     wallonia_family_benefits_base_monthly_amount_scalar_limit: [0]
     wallonia_family_benefits_age_supplement_annual_amount_scalar_limit_3: [0]
   be-wal/statutes/inheritance_tax/rate_scale.yaml:
-    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_6: [0]
-    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_9: [0]
-    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_21: [0]
     wallonia_inheritance_tax_sibling_tax_scalar_limit_6: [0]
     wallonia_inheritance_tax_sibling_tax_scalar_limit_9: [0]
     wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_6: [0]
@@ -193,6 +174,8 @@ ambiguous_excerpt:
     wallonia_tmc_energy_coefficient_scalar_limit_2: [0]
     wallonia_tmc_family_reduction_max_mass_kg: [0]
 condition_date:
+  be/regulations/health_insurance/birth_leave/indemnity_rates.yaml:
+    belgium_birth_leave_article_30_total_days: [0]
   be/regulations/pensions/workers/retirement_and_survivor.yaml:
     belgium_worker_pension_legal_pension_age_years_scalar_limit: [0]
   be/regulations/unemployment/benefit_amount.yaml:
@@ -1610,10 +1593,18 @@ indexed_table:
     brussels_entry_into_service_tax_age_band_max_years: [0]
     brussels_entry_into_service_tax_non_leasing_amount_by_power_age_band: [0]
     brussels_entry_into_service_tax_leasing_amount_by_power_age_band: [0]
+individual_decision_proof:
+  be/statutes/family_benefits/birth_allowance.yaml:
+    belgium_family_benefits_birth_allowance_flanders_2025_amount: [0]
 missing_article_reference:
+  be/statutes/family_benefits/child_benefit_base_2025.yaml:
+    belgium_child_benefit_dg_article_8_2025_base_monthly_amount: [0]
   be/statutes/income_tax/individual/joint_assessment.yaml:
     belgium_pit_article_87_88_spouse_professional_income_share_rate: [0]
     belgium_pit_article_87_88_spouse_imputation_cap: [0]
+  be/statutes/income_tax/individual/tax_reductions_and_credits.yaml:
+    belgium_pit_article_1452_general_reduction_rate: [0]
+    belgium_pit_article_14535_childcare_complementary_rate: [0]
   be-bru/statutes/vehicle_tax/circulation_and_entry.yaml:
     brussels_circulation_tax_cv_5_fiscal_power: [0]
     brussels_circulation_tax_cv_15_fiscal_power: [0]
@@ -1626,6 +1617,8 @@ missing_article_reference:
     brussels_entry_into_service_tax_paramotor_or_remotely_piloted_aircraft_amount: [0]
     brussels_entry_into_service_tax_ultralight_motor_aircraft_amount: [0]
     brussels_entry_into_service_tax_other_aircraft_amount: [0]
+  be-vlg/regulations/employment/jobbonus.yaml:
+    flanders_jobbonus_2025_degressive_floor_annual_full_time_amount: [0]
   be-wal/statutes/vehicle_tax/entry_into_service.yaml:
     wallonia_tmc_family_reduction_amount: [0]
 missing_formula_proof:
@@ -1924,11 +1917,8 @@ mixed_excerpt:
     wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit: [0]
     wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_2: [0]
     wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_3: [0]
-    wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_4: [0]
     wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_6: [0]
   be-wal/statutes/inheritance_tax/rate_scale.yaml:
-    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_4: [0]
-    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_7: [0]
     wallonia_inheritance_tax_2028_sibling_tax_scalar_limit_6: [0]
     wallonia_inheritance_tax_2028_sibling_tax_scalar_limit_7: [0]
     wallonia_inheritance_tax_2028_sibling_tax_scalar_limit_9: [0]
@@ -1948,6 +1938,9 @@ mixed_excerpt:
     wallonia_tmc_vehicle_age_factor_scalar_limit_16: [0]
     wallonia_tmc_vehicle_age_factor_scalar_limit_20: [0]
     wallonia_tmc_vehicle_age_factor_scalar_limit_24: [0]
+model_backdate:
+  be/statutes/social_security/non_labour_income_contributions.yaml:
+    belgium_health_insurance_article_191_pension_withholding_rate: [0]
 numeric_excerpt_mismatch:
   be/regulations/career_break/parental_leave/allowance_amounts.yaml:
     belgium_parental_leave_form_half_time: [0]
@@ -1967,6 +1960,15 @@ numeric_excerpt_mismatch:
     belgium_health_entitlement_maintenance_work_days: [0]
   be/regulations/pensions/workers/retirement_and_survivor.yaml:
     belgium_worker_pension_legal_pension_age_years_scalar_limit_3: [0]
+  be/regulations/social_security/workers/employer_contributions.yaml:
+    belgium_employer_social_security_ordinary_worker_basic_percent_after_tax_shift: [0]
+    belgium_employer_social_security_ordinary_worker_wage_moderation_percent_after_tax_shift: [0]
+    belgium_employer_social_security_one_point_six_contribution_with_wage_moderation_percent: [0]
+    belgium_employer_social_security_ffe_less_than_20_workers_commercial_percent_with_wage_moderation: [0]
+    belgium_employer_social_security_ffe_at_least_20_workers_commercial_percent_with_wage_moderation: [0]
+  be/regulations/vat/rates.yaml:
+    belgium_vat_selected_rate_scalar_limit: [0]
+    belgium_vat_selected_rate_scalar_limit_2: [0]
   be/statutes/disability/allowances.yaml:
     belgium_disability_integration_category_5_annual_amount: [0]
   be/statutes/family_benefits/guaranteed_family_benefits.yaml:
@@ -1980,6 +1982,13 @@ numeric_excerpt_mismatch:
     belgium_maternity_multiple_birth_extension_max_days: [0]
     belgium_maternity_stillbirth_minimum_gestation_days: [0]
     belgium_maternity_newborn_hospitalization_extension_max_days: [0]
+  be/statutes/income_tax/individual/tax_reductions_and_credits.yaml:
+    belgium_pit_article_289ter1_work_bonus_a_rate: [0]
+    belgium_pit_article_289ter1_work_bonus_b_rate: [0]
+  be/statutes/social_security/chapter_10_special_contributions.yaml:
+    belgium_article_38_section_3quater_petrol_subtractor: [0]
+    belgium_article_38_section_3quater_diesel_subtractor: [0]
+    belgium_article_38_section_3quater_lpg_gas_subtractor: [0]
   be/statutes/social_security/non_labour_income_contributions.yaml:
     belgium_pension_solidarity_article_68_isolated_first_threshold_base: [0]
   be/statutes/social_security/workers/contribution_rates.yaml:
@@ -2032,7 +2041,6 @@ numeric_excerpt_mismatch:
     flanders_circulation_tax_passenger_base_table_amount_scalar_limit_11: [0]
     flanders_circulation_tax_passenger_base_table_amount_scalar_limit_12: [0]
     flanders_circulation_tax_passenger_base_table_amount_scalar_limit_13: [0]
-    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_12: [0]
     flanders_biv_air_component_scalar_limit_2: [0]
     flanders_biv_air_component_scalar_limit_3: [0]
     flanders_biv_air_component_scalar_limit_5: [0]
@@ -2055,8 +2063,13 @@ numeric_excerpt_mismatch:
     wallonia_family_benefits_disability_supplement_monthly_amount_scalar_limit_4: [0]
   be-wal/statutes/inheritance_tax/rate_scale.yaml:
     wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_2: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_6: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_9: [0]
     wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_10: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_12: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_15: [0]
     wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_16: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_18: [0]
     wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_22: [0]
     wallonia_inheritance_tax_sibling_tax_scalar_limit_10: [0]
     wallonia_inheritance_tax_sibling_tax_scalar_limit_12: [0]
@@ -2067,6 +2080,7 @@ numeric_excerpt_mismatch:
     wallonia_tmc_base_amount_by_engine_power_scalar_limit_2: [0]
     wallonia_tmc_base_amount_by_engine_power_scalar_limit_3: [0]
     wallonia_tmc_base_amount_by_engine_power_scalar_limit_4: [0]
+    wallonia_tmc_base_amount_after_age_scalar_limit: [0]
 reference_date_mismatch:
   be-bru/regulations/housing/social_housing_rental.yaml:
     brussels_social_housing_single_admission_base_annual_amount: [0]
@@ -2173,6 +2187,7 @@ transition_constant:
     wallonia_inheritance_tax_article_48_tax_scalar_limit: [0]
 unclassified_date_evidence:
   be-wal/statutes/gift_tax/rate_scale.yaml:
+    wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_4: [0]
     wallonia_gift_tax_immovable_other_tax_scalar_limit_2: [0]
   be-wal/statutes/vehicle_tax/circulation_tax.yaml:
     wallonia_circulation_tax_passenger_base_amount_scalar_limit: [0]
@@ -2196,12 +2211,6 @@ unit_context_mismatch:
     belgium_health_maternity_reentry_three_month_work_days: [0]
   be/regulations/social_integration/resource_calculation.yaml:
     belgium_social_integration_article_25_cadastral_income_multiplier: [0]
-  be/regulations/social_security/workers/employer_contributions.yaml:
-    belgium_employer_social_security_ordinary_worker_basic_percent_after_tax_shift: [0]
-    belgium_employer_social_security_ordinary_worker_wage_moderation_percent_after_tax_shift: [0]
-    belgium_employer_social_security_one_point_six_contribution_with_wage_moderation_percent: [0]
-    belgium_employer_social_security_ffe_less_than_20_workers_commercial_percent_with_wage_moderation: [0]
-    belgium_employer_social_security_ffe_at_least_20_workers_commercial_percent_with_wage_moderation: [0]
   be/regulations/social_security/workers/remuneration_base.yaml:
     belgium_social_security_article_19_gift_worker_holiday_cap: [0]
     belgium_social_security_article_19_gift_dependent_child_holiday_cap: [0]
@@ -2210,9 +2219,6 @@ unit_context_mismatch:
     belgium_social_security_article_19_gift_retirement_minimum_total: [0]
     belgium_social_security_article_19_gift_retirement_maximum_total: [0]
     belgium_social_security_article_19_gift_marriage_or_legal_cohabitation_cap: [0]
-  be/regulations/vat/rates.yaml:
-    belgium_vat_selected_rate_scalar_limit: [0]
-    belgium_vat_selected_rate_scalar_limit_2: [0]
   be/statutes/disability/allowances.yaml:
     belgium_disability_income_replacement_category_a_annual_amount: [0]
     belgium_disability_income_replacement_category_b_annual_amount: [0]
@@ -2242,9 +2248,6 @@ unit_context_mismatch:
   be/statutes/social_integration/minimum_income_amounts.yaml:
     belgium_social_integration_article_15_base_consumer_price_index: [0]
   be/statutes/social_security/chapter_10_special_contributions.yaml:
-    belgium_article_38_section_3quater_petrol_subtractor: [0]
-    belgium_article_38_section_3quater_diesel_subtractor: [0]
-    belgium_article_38_section_3quater_lpg_gas_subtractor: [0]
     belgium_article_38_section_3quater_new_vehicle_multiplier_2026: [0]
     belgium_article_38_section_3quater_new_vehicle_minimum_2026: [0]
     belgium_article_38_section_3sexies_economic_unemployment_first_rate: [0]
@@ -2323,12 +2326,14 @@ unit_context_mismatch:
     wallonia_circulation_tax_lpg_middle_power_amount: [0]
     wallonia_circulation_tax_lpg_high_power_amount: [0]
   be-wal/statutes/vehicle_tax/entry_into_service.yaml:
-    wallonia_tmc_base_amount_after_age_scalar_limit: [0]
     wallonia_tmc_electric_power_120_kw_or_less_coefficient: [0]
     wallonia_tmc_electric_power_121_to_155_kw_coefficient: [0]
     wallonia_tmc_electric_power_156_to_249_kw_coefficient: [0]
     wallonia_tmc_electric_power_250_kw_or_more_coefficient: [0]
 unreadable_validity_window:
+  be-wal/statutes/family_benefits/amounts.yaml:
+    wallonia_family_benefits_social_low_income_monthly_amount: [0]
+    wallonia_family_benefits_social_middle_income_monthly_amount: [0]
   be-wal/statutes/vehicle_tax/entry_into_service.yaml:
     wallonia_tmc_minimum_base_after_age: [0]
     wallonia_tmc_wltp_denominator: [0]
@@ -2342,10 +2347,100 @@ wrong_role_proof:
     belgium_unemployment_pilot_months_per_year: [0]
   be/statutes/social_security/workers/contribution_rates.yaml:
     belgium_employer_manual_health_care_rate: [0]
+  be-bru/statutes/family_benefits/basic_amounts.yaml:
+    brussels_family_benefits_under_12_monthly_amount: [0]
+  be-bru/statutes/family_benefits/social_supplements.yaml:
+    brussels_family_benefits_social_supplement_two_child_family_size: [0]
+    brussels_family_benefits_social_supplement_three_child_family_size: [0]
+  be-bru/statutes/gift_tax/rate_scale.yaml:
+    brussels_gift_tax_immovable_direct_or_partner_tax_scalar_limit_2: [0]
+    brussels_gift_tax_immovable_direct_or_partner_tax_scalar_limit_4: [0]
+    brussels_gift_tax_immovable_direct_or_partner_tax_scalar_limit_7: [0]
+    brussels_gift_tax_immovable_direct_or_partner_tax_scalar_limit_9: [0]
+    brussels_gift_tax_immovable_other_tax_scalar_limit_2: [0]
+    brussels_gift_tax_immovable_other_tax_scalar_limit_4: [0]
+    brussels_gift_tax_immovable_other_tax_scalar_limit_7: [0]
+    brussels_gift_tax_immovable_other_tax_scalar_limit_9: [0]
+    brussels_gift_tax_movable_tax_scalar_limit_2: [0]
+  be-bru/statutes/inheritance_tax/rate_scale.yaml:
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_3: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_4: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_6: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_7: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_9: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_10: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_12: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_13: [0]
+    brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_15: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_2: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_3: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_4: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_6: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_7: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_9: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_10: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_12: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_13: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_15: [0]
+    brussels_inheritance_tax_sibling_tax_scalar_limit_18: [0]
+    brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_2: [0]
+    brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_3: [0]
+    brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_4: [0]
+    brussels_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_9: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit_2: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit_3: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit_4: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit_6: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit_7: [0]
+    brussels_inheritance_tax_other_tax_scalar_limit_9: [0]
+  be-vlg/statutes/gift_tax/rate_scale.yaml:
+    flanders_gift_tax_movable_direct_or_partner_rate: [0]
+    flanders_gift_tax_movable_other_rate: [0]
+  be-vlg/statutes/vehicle_tax/circulation_and_entry.yaml:
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_2: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_3: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_8: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_9: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_10: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_11: [0]
+    flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit_12: [0]
   be-wal/statutes/gift_tax/rate_scale.yaml:
+    wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_7: [0]
+    wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_9: [0]
     wallonia_gift_tax_immovable_other_tax_scalar_limit_3: [0]
     wallonia_gift_tax_immovable_other_tax_scalar_limit_4: [0]
     wallonia_gift_tax_immovable_other_tax_scalar_limit_6: [0]
+    wallonia_gift_tax_movable_tax_scalar_limit: [0]
+    wallonia_gift_tax_movable_tax_scalar_limit_2: [0]
+  be-wal/statutes/inheritance_tax/rate_scale.yaml:
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_3: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_4: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_7: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_13: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_19: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_21: [0]
+    wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_24: [0]
+    wallonia_inheritance_tax_sibling_tax_scalar_limit: [0]
+    wallonia_inheritance_tax_sibling_tax_scalar_limit_2: [0]
+    wallonia_inheritance_tax_sibling_tax_scalar_limit_3: [0]
+    wallonia_inheritance_tax_sibling_tax_scalar_limit_4: [0]
+    wallonia_inheritance_tax_sibling_tax_scalar_limit_7: [0]
+    wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit: [0]
+    wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_2: [0]
+    wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_3: [0]
+    wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_4: [0]
+    wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_7: [0]
+    wallonia_inheritance_tax_other_tax_scalar_limit: [0]
+    wallonia_inheritance_tax_other_tax_scalar_limit_2: [0]
+    wallonia_inheritance_tax_other_tax_scalar_limit_3: [0]
+    wallonia_inheritance_tax_other_tax_scalar_limit_4: [0]
+    wallonia_inheritance_tax_other_tax_scalar_limit_10: [0]
+    wallonia_inheritance_tax_other_tax_scalar_limit_12: [0]
   be-wal/statutes/vehicle_tax/entry_into_service.yaml:
     wallonia_tmc_vehicle_age_factor_scalar_limit: [0]
     wallonia_tmc_vehicle_age_factor_scalar_limit_2: [0]

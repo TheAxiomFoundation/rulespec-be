@@ -11,7 +11,7 @@ import sys
 import pytest
 import yaml
 
-from scripts.export_openfisca_parameters import article_reference, build_export, rule_timeline
+from scripts.export_openfisca_parameters import article_reference, build_export, occurrences, rule_timeline
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -215,8 +215,8 @@ def test_article_ids_are_complete(path, source, label):
     (WALLONIA_TMC, "wallonia_tmc_vehicle_age_factor_scalar_limit_25", 0, "wrong_role_proof"),
     ("be/regulations/pensions/workers/retirement_and_survivor.yaml",
      "belgium_worker_pension_article_5_retirement_monthly_amount_scalar_limit", 0, "wrong_role_proof"),
-    ("be/regulations/vat/rates.yaml", "belgium_vat_selected_rate_scalar_limit", 0, "unit_context_mismatch"),
-    ("be/regulations/vat/rates.yaml", "belgium_vat_selected_rate_scalar_limit_2", 0, "unit_context_mismatch"),
+    ("be/regulations/vat/rates.yaml", "belgium_vat_selected_rate_scalar_limit", 0, "numeric_excerpt_mismatch"),
+    ("be/regulations/vat/rates.yaml", "belgium_vat_selected_rate_scalar_limit_2", 0, "numeric_excerpt_mismatch"),
     ("be/regulations/unemployment/pilot_oracle_pipeline.yaml",
      "belgium_unemployment_pilot_months_per_year", 0, "wrong_role_proof"),
     ("be/statutes/social_security/workers/contribution_rates.yaml",
@@ -224,6 +224,68 @@ def test_article_ids_are_complete(path, source, label):
 ])
 def test_reviewed_wrong_roles_are_excluded(excluded_versions, module, rule_id, index, reason):
     assert excluded_versions[module, rule_id, index] == reason
+
+
+@pytest.mark.parametrize(("module", "rule_id", "start", "value"), [
+    ("be-bru/statutes/family_benefits/basic_amounts.yaml", "brussels_family_benefits_under_12_monthly_amount",
+     "2022-01-01", 150),
+    ("be-bru/statutes/gift_tax/rate_scale.yaml", "brussels_gift_tax_immovable_direct_or_partner_tax_scalar_limit_2",
+     "2024-01-01", Decimal("0.03")),
+    ("be-bru/statutes/inheritance_tax/rate_scale.yaml", "brussels_inheritance_tax_direct_or_partner_tax_scalar_limit_15",
+     "2024-01-01", Decimal("0.30")),
+    ("be-wal/statutes/inheritance_tax/rate_scale.yaml",
+     "wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit",
+     "2009-12-23", 12500),
+    ("be-vlg/statutes/vehicle_tax/circulation_and_entry.yaml",
+     "flanders_circulation_tax_euronorm_fuel_adjustment_rate_scalar_limit", "2026-01-01", Decimal("0.50")),
+    ("be-vlg/statutes/gift_tax/rate_scale.yaml", "flanders_gift_tax_movable_direct_or_partner_rate",
+     "2022-12-30", Decimal("0.03")),
+], ids=["article-7b", "immovable-gift", "brussels-direct-inheritance", "walloon-direct-inheritance",
+        "euronorm-matrix", "unidentified-gift-asset"])
+def test_proof_must_govern_the_exported_rule(module, rule_id, start, value):
+    rule = next(r for r in load_yaml(ROOT / module)["rules"] if r["name"] == rule_id)
+    assert rule["versions"][0]["effective_from"] == start
+    assert Decimal(rule["versions"][0]["formula"]) == value
+    values, provenance, excluded = rule_timeline(rule, Path(module), {})
+    assert values == {}
+    assert provenance == {}
+    assert excluded == {0: "wrong_role_proof"}
+
+
+@pytest.mark.parametrize(("letter", "ages"), [("a", "0 à 11"), ("b", "12 à 17")], ids=["subclause", "age-row"])
+def test_article_7_amount_must_match_the_subclause_and_age_row(letter, ages):
+    module = "be-bru/statutes/family_benefits/basic_amounts.yaml"
+    rule = next(r for r in load_yaml(ROOT / module)["rules"]
+                if r["name"] == "brussels_family_benefits_under_12_monthly_amount")
+    proof = rule["metadata"]["proof"]["atoms"][0]["source"]
+    proof["excerpt"] = f"Art. 7. {letter}) 150 euros pour un enfant bénéficiaire de {ages} ans ;"
+    values, provenance, excluded = rule_timeline(rule, Path(module), {})
+    assert values == {}
+    assert provenance == {}
+    assert excluded == {0: "wrong_role_proof"}
+
+
+@pytest.mark.parametrize("field", ["table", "column", "row"])
+def test_flattened_table_proof_must_identify_the_expected_cell(field):
+    rule = next(r for r in load_yaml(ROOT / WALLONIA_GIFT)["rules"]
+                if r["name"] == "wallonia_gift_tax_immovable_other_tax_scalar_limit_9")
+    proof = rule["metadata"]["proof"]["atoms"][0]["source"]
+    if field == "table":
+        rule["source"] += " table I"
+        proof["excerpt"] = "TABLEAU I " + proof["excerpt"]
+        values, _, excluded = rule_timeline(rule, Path(WALLONIA_GIFT), {})
+        assert values == {"2022-01-01": {"value": Decimal("0.40")}}
+        assert excluded == {}
+        proof["excerpt"] = proof["excerpt"].replace("TABLEAU I ", "TABLEAU II ")
+    elif field == "column":
+        rule["source"] = rule["source"].replace("other-person column", "direct/spouse/legal-cohabitant column")
+        rule["versions"][0]["formula"] = "0.27"
+    else:
+        proof["excerpt"] = proof["excerpt"].replace("30 35.000", "40 35.000").replace("40 95.000", "41 95.000")
+    values, provenance, excluded = rule_timeline(rule, Path(WALLONIA_GIFT), {})
+    assert values == {}
+    assert provenance == {}
+    assert excluded == {0: "wrong_role_proof"}
 
 
 @pytest.mark.parametrize("rule_id", [
@@ -242,6 +304,55 @@ def test_brussels_reference_date_disagreements(excluded_versions, rule_id):
 def test_reference_date_for_the_cap_does_not_apply_to_the_rate(exported_leaves):
     _, leaf = exported_leaves[HOUSING, "brussels_social_housing_overadapted_complement_rate"]
     assert leaf["values"]["2016-12-08"] == {"value": Decimal("0.04")}
+
+
+@pytest.mark.parametrize("evidence", ["source", "excerpt", "both"])
+def test_birth_event_date_is_not_a_timeline_start(source_rules, evidence):
+    module = "be/regulations/health_insurance/birth_leave/indemnity_rates.yaml"
+    rule = source_rules[module, "belgium_birth_leave_article_30_total_days"]
+    version = rule["versions"][0]
+    if evidence == "source":
+        proof = rule["metadata"]["proof"]["atoms"][0]
+        proof = dict(proof, source=dict(proof["source"], excerpt="Le congé est de vingt jours."))
+        rule = dict(rule, metadata={"proof": {"atoms": [proof]}})
+    elif evidence == "excerpt":
+        rule = dict(rule, source="Employment-contracts law, article 30 section 2")
+
+    values, _, excluded = rule_timeline(rule, Path(module), {})
+    birth_day, lookup_day = "2022-12-31", "2023-01-01"
+    assert birth_day < version["effective_from"] <= lookup_day
+    latest = max((day for day in values if day <= lookup_day), default=None)
+    assert latest is None
+    assert excluded == {0: "condition_date"}
+
+
+def test_birth_event_year_is_not_a_timeline_window():
+    rule = synthetic_rule((
+        {"effective_from": "2026-01-01", "formula": 20},
+        "For births in calendar year 2026, the leave lasts 20 days.",
+    ), dtype="Integer")
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {}
+    assert excluded == {0: "condition_date"}
+
+
+def test_model_backdate_has_no_legal_start(source_rules, excluded_versions):
+    module = "be/statutes/social_security/non_labour_income_contributions.yaml"
+    rule_id = "belgium_health_insurance_article_191_pension_withholding_rate"
+    values, _, excluded = rule_timeline(source_rules[module, rule_id], Path(module), {})
+    assert values == {}
+    assert excluded == {0: "model_backdate"}
+    assert excluded_versions[module, rule_id, 0] == "model_backdate"
+
+
+def test_individual_decision_proof_is_excluded(source_rules, exported_leaves, excluded_versions):
+    module = "be/statutes/family_benefits/birth_allowance.yaml"
+    rule_id = "belgium_family_benefits_birth_allowance_flanders_2025_amount"
+    values, provenance, excluded = rule_timeline(source_rules[module, rule_id], Path(module), {})
+    assert not values and not provenance
+    assert excluded == {0: "individual_decision_proof"}
+    assert (module, rule_id) not in exported_leaves
+    assert excluded_versions[module, rule_id, 0] == "individual_decision_proof"
 
 
 @pytest.mark.parametrize(("module", "rule_id", "index", "reason"), [
@@ -300,9 +411,6 @@ def test_exclusion_reasons_on_real_versions(excluded_versions, module, rule_id, 
      "2025-01-01", 27, "2025-12-31", "2026-01-01"),
     (WALLONIA_GIFT, "wallonia_gift_tax_immovable_other_tax_scalar_limit_9",
      "2022-01-01", Decimal("0.40"), "2027-12-31", "2028-01-01"),
-    ("be-wal/statutes/inheritance_tax/rate_scale.yaml",
-     "wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit",
-     "2009-12-23", 12500, "2027-12-31", "2028-01-01"),
     ("be-dg/statutes/family_benefits/amounts.yaml",
      "german_speaking_community_family_benefits_2025_annual_supplement_amount",
      "2025-01-01", Decimal("62.55"), "2025-12-31", "2026-01-01"),
@@ -311,6 +419,60 @@ def test_documented_windows(exported_leaves, module, rule_id, start, value, last
     _, leaf = exported_leaves[module, rule_id]
     assert leaf["values"] == {start: {"value": value}, stop: {"value": None}}
     assert leaf["metadata"]["provenance"][start]["effective_to"] == last
+
+
+@pytest.mark.parametrize(("module", "rule_id", "year", "value"), [
+    ("be/statutes/income_tax/benefits/company_car.yaml",
+     "belgium_company_car_petrol_lpg_natural_gas_reference_co2_2026", 2026, 70),
+    ("be/statutes/income_tax/benefits/company_car.yaml",
+     "belgium_company_car_diesel_reference_co2_2026", 2026, 58),
+    ("be-vlg/statutes/property_tax/immovable_withholding.yaml",
+     "flanders_immovable_withholding_material_equipment_2026_rate", 2026, Decimal("0.0209")),
+    ("be-vlg/statutes/property_tax/immovable_withholding.yaml",
+     "flanders_immovable_withholding_child_reduction_2026_amount", 2026, Decimal("8.80")),
+    ("be/statutes/income_tax/individual/tax_free_amount.yaml",
+     "belgium_pit_base_tax_free_amount", 2025, 10910),
+])
+def test_scoped_years_end_carry_forward(source_rules, module, rule_id, year, value):
+    rule = source_rules[module, rule_id]
+    values, provenance, excluded = rule_timeline(rule, Path(module), {})
+    start = f"{year}-01-01"
+    assert excluded == {}
+    assert values == {start: {"value": value}, f"{year + 1}-01-01": {"value": None}}
+    assert provenance[start]["effective_to"] == f"{year}-12-31"
+
+
+def test_birth_allowance_pre_indexation_month_lacks_a_stop_day(source_rules):
+    module = "be/statutes/family_benefits/birth_allowance.yaml"
+    real_rule = source_rules[module, "belgium_family_benefits_birth_allowance_flanders_2025_amount"]
+    rule = synthetic_rule(({"effective_from": "2025-01-01", "formula": 27}, "Montant de 27 euros."))
+    rule["source"] = real_rule["source"]
+    rule["metadata"]["proof"]["atoms"][0]["source"]["corpus_citation_path"] = "be/statute/example/article/9"
+    values, _, excluded = rule_timeline(rule, Path(module), {})
+    assert values == {}
+    assert excluded == {0: "unreadable_validity_window"}
+
+
+def test_exact_pre_indexation_date_gives_exclusive_stop():
+    rule = synthetic_rule(({"effective_from": "2025-01-01", "formula": 27}, "Montant de 27 euros."))
+    rule["source"] = "Example article 5, birth allowance in force before 1 September 2025 indexation"
+    values, provenance, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert excluded == {}
+    assert values == {"2025-01-01": {"value": 27}, "2025-09-01": {"value": None}}
+    assert provenance["2025-01-01"]["effective_to"] == "2025-08-31"
+
+
+@pytest.mark.parametrize("scope", [
+    "income year 2025 / assessment year 2027",
+    "calendar years 2025/26",
+    "calendar years 2025—2026",
+])
+def test_ambiguous_named_year_windows_are_excluded(scope):
+    rule = synthetic_rule(({"effective_from": "2025-01-01", "formula": 27}, "Montant de 27 euros."))
+    rule["source"] = f"Example article 5, {scope}"
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {}
+    assert excluded == {0: "unreadable_validity_window"}
 
 
 def synthetic_rule(*versions, dtype="Money"):
@@ -326,6 +488,111 @@ def synthetic_rule(*versions, dtype="Money"):
             for i, (_, excerpt) in enumerate(versions) if excerpt is not None
         ]}},
     }
+
+
+@pytest.mark.parametrize(("rule_source", "heading"), [
+    ("Example Article 5 and Article 7", 5),
+    ("Example Article 5 and Article 7", 7),
+    ("Example Article 5 and 7", 5),
+    ("Example Article 5", 7),
+])
+def test_article_fallback_requires_one_reference_matching_the_excerpt(rule_source, heading):
+    rule = synthetic_rule((
+        {"effective_from": "2026-01-01", "formula": 27},
+        f"Article {heading}. Le montant est de 27 euros.",
+    ))
+    rule["source"] = rule_source
+    atom_source = rule["metadata"]["proof"]["atoms"][0]["source"]
+    atom_source["corpus_citation_path"] = "be/statute/loi/example/block-1"
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {}
+    assert excluded == {0: "missing_article_reference"}
+
+    rule["source"] = f"Example Article {heading}"
+    values, provenance, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {"2026-01-01": {"value": 27}}
+    assert provenance["2026-01-01"]["article_reference"] == f"article {heading}"
+    assert excluded == {}
+
+    rule["source"] += " inserting Article 9"
+    values, provenance, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {"2026-01-01": {"value": 27}}
+    assert provenance["2026-01-01"]["article_reference"] == f"article {heading}"
+    assert excluded == {}
+
+
+@pytest.mark.parametrize("amount", ["-27", "- 27", "−27"])
+def test_money_proof_preserves_the_sign(amount):
+    rule = synthetic_rule((
+        {"effective_from": "2026-01-01", "formula": 27},
+        f"Le montant est de {amount} euros.",
+    ))
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {}
+    assert excluded == {0: "numeric_excerpt_mismatch"}
+
+    rule["versions"][0]["formula"] = -27
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {"2026-01-01": {"value": -27}}
+    assert excluded == {}
+
+
+@pytest.mark.parametrize(("percentage", "whole_rate", "ratio"), [
+    ("3", 3, Decimal("0.03")),
+    ("-3", -3, Decimal("-0.03")),
+])
+def test_percent_proof_matches_only_the_normalized_ratio(percentage, whole_rate, ratio):
+    rule = synthetic_rule((
+        {"effective_from": "2026-01-01", "formula": whole_rate},
+        f"Le taux est de {percentage} %.",
+    ), dtype="Rate")
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {}
+    assert excluded == {0: "numeric_excerpt_mismatch"}
+
+    rule["versions"][0]["formula"] = ratio
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {"2026-01-01": {"value": ratio}}
+    assert excluded == {}
+
+
+def test_list_bullets_do_not_change_money_signs():
+    rule = synthetic_rule((
+        {"effective_from": "2026-01-01", "formula": 27},
+        "Les montants sont : - 27 euros pour la première catégorie ; "
+        "- 28 euros pour la deuxième catégorie. "
+        "Le montant de la dernière catégorie est de -27 euros.",
+    ))
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {"2026-01-01": {"value": 27}}
+    assert excluded == {}
+
+
+def test_arithmetic_subtraction_does_not_change_operand_signs():
+    rule = synthetic_rule((
+        {"effective_from": "2026-01-01", "formula": -27},
+        "Le montant est de 27 euros. La formule retient (P - 27). "
+        "Le minimum est de - 27 euros.",
+    ))
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {"2026-01-01": {"value": -27}}
+    assert excluded == {}
+
+    rule["versions"][0]["formula"] = 27
+    values, _, excluded = rule_timeline(rule, Path("example.yaml"), {})
+    assert values == {}
+    assert excluded == {0: "ambiguous_excerpt"}
+
+
+def test_blank_tax_table_cells_do_not_change_rate_signs():
+    excerpt = (
+        "Entre autres personnes De à inclus a b a b EUR EUR p.c. EUR p.c. EUR "
+        "0,01 150.000 3 - 9 - Pour l'application de la règle."
+    )
+    rule = {"source": "Example Article 5, other-person column"}
+    assert occurrences(excerpt, Decimal(9), rule) == []
+    occurrence, = occurrences(excerpt, Decimal("0.09"), rule)
+    assert excerpt[occurrence.start:occurrence.end] == "9"
 
 
 @pytest.mark.parametrize(("excerpt", "reason"), [

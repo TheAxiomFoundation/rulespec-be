@@ -101,16 +101,6 @@ regulations:
   health_insurance:
     birth_leave:
       indemnity_rates:
-        belgium_birth_leave_article_30_total_days:
-          values:
-            '2023-01-01': {value: 20}
-          metadata:
-            source_module: be/regulations/health_insurance/birth_leave/indemnity_rates.yaml
-            rule_id: belgium_birth_leave_article_30_total_days
-            provenance:
-              '2023-01-01': {corpus_citation_path: be/statute/loi/1978/07/03/1978070303/article/30, article_reference: article
-                  30, excerpt: 'Le droit à quinze jours de congé de naissance, tel que visé à l''alinéa 1er, est étendu à
-                  vingt jours pour les naissances qui ont lieu à partir du 1er janvier 2023.]'}
         belgium_birth_leave_article_30_employer_paid_days:
           values:
             '2002-07-01': {value: 3}
@@ -1881,25 +1871,6 @@ statutes:
           unit: EUR
   family_benefits:
     birth_allowance:
-      belgium_family_benefits_birth_allowance_flanders_2025_amount:
-        values:
-          '2025-01-01': {value: 1238.78}
-        metadata:
-          source_module: be/statutes/family_benefits/birth_allowance.yaml
-          rule_id: belgium_family_benefits_birth_allowance_flanders_2025_amount
-          provenance:
-            '2025-01-01': {corpus_citation_path: be-vlg/guidance/gpedia/family-benefits/start-amount-decision-2025-112/page-1,
-              article_reference: article 9, excerpt: 'www.groeipakket.be Beslissing Geschillencommissie nr. 2025/112 van 19
-                december 2025
-
-
-                INLEIDENDE SAMENVATTING
-
-
-                De uitbetalingsactor vordert het startbedrag geboorte van €1.238,78 terug omdat het kind, geboren in Nederland,
-                niet binnen de twee maanden na de geboorte werd ingeschreven in België. Omwille van de verrekening van de
-                verschilbetaling, vordert de uitbetaler uiteindelijk €1.058,59 terug.'}
-          unit: EUR
       belgium_family_benefits_birth_allowance_german_speaking_community_birth_premium_2019_amount:
         values:
           '2019-01-01': {value: 1144}
@@ -1921,17 +1892,6 @@ statutes:
           provenance:
             '2025-01-01': {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/5, article_reference: article
                 5, excerpt: au plus tard jusqu'à la fin du mois au cours duquel il atteint l'âge de vingt-cinq ans}
-      belgium_child_benefit_dg_article_8_2025_base_monthly_amount:
-        values:
-          '2025-01-01': {value: 157}
-        metadata:
-          source_module: be/statutes/family_benefits/child_benefit_base_2025.yaml
-          rule_id: belgium_child_benefit_dg_article_8_2025_base_monthly_amount
-          provenance:
-            '2025-01-01': {corpus_citation_path: be-dg/statute/moniteur/decret-2018-04-23/2018202523/family-benefits/block-1,
-              article_reference: article 8, excerpt: 'Abschnitt 2 - Leistungen Unterabschnitt 1 - Basiskindergeld Art. 8 -
-                Basiskindergeld Die Regierung gewährt ein Basiskindergeld, das 157 Euro pro Monat beträgt.'}
-          unit: EUR
       belgium_child_benefit_dg_article_117_4_2025_annual_supplement:
         values:
           '2025-01-01': {value: 62.55}
@@ -2655,6 +2615,7 @@ statutes:
         belgium_company_car_petrol_lpg_natural_gas_reference_co2_2026:
           values:
             '2026-01-01': {value: 70}
+            '2027-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/benefits/company_car.yaml
             rule_id: belgium_company_car_petrol_lpg_natural_gas_reference_co2_2026
@@ -2662,10 +2623,11 @@ statutes:
               '2026-01-01': &id028 {corpus_citation_path: be/regulation/moniteur/arrete-2025-12-17/2025009788/company-car-reference-co2-2026/block-1,
                 article_reference: article 18, excerpt: 'la colonne "Année civile" est complétée par "2026", la colonne "Véhicules
                   à moteur alimenté à l''essence, au LPG ou au gaz naturel" par "70 g/km" et la colonne "Véhicules à moteur
-                  alimenté au diesel" par "58 g/km"'}
+                  alimenté au diesel" par "58 g/km"', effective_to: '2026-12-31'}
         belgium_company_car_diesel_reference_co2_2026:
           values:
             '2026-01-01': {value: 58}
+            '2027-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/benefits/company_car.yaml
             rule_id: belgium_company_car_diesel_reference_co2_2026
@@ -2767,24 +2729,27 @@ statutes:
         belgium_pit_article_126_convention_exempt_professional_income_threshold:
           values:
             '2025-01-01': {value: 13460}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/joint_assessment.yaml
             rule_id: belgium_pit_article_126_convention_exempt_professional_income_threshold
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-179, article_reference: article
                   126, excerpt: lorsqu'un conjoint recueille des revenus professionnels pour un montant supérieur à 13.460
-                  euros (montant indexé) qui sont exonérés conventionnellement}
+                  euros (montant indexé) qui sont exonérés conventionnellement, effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_86_distinct_professional_income_limit:
           values:
             '2025-01-01': {value: 17480}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/joint_assessment.yaml
             rule_id: belgium_pit_article_86_distinct_professional_income_limit
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-161, article_reference: article
                   86, excerpt: 'le conjoint aidant n''ait pas bénéficié personnellement, pendant la période imposable, de
-                  revenus professionnels provenant d''une activité distincte supérieurs à 17.480 euros (montant indexé)'}
+                  revenus professionnels provenant d''une activité distincte supérieurs à 17.480 euros (montant indexé)',
+                effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_86_default_max_share_rate:
           values:
@@ -2800,15 +2765,17 @@ statutes:
         belgium_pit_pilot_article_51_employee_forfait_rate:
           values:
             '2025-01-01': {value: 0.30}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_51_employee_forfait_rate
             provenance:
-              '2025-01-01': &id038 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-121, article_reference: article
-                  51, excerpt: '1° pour les rémunérations des travailleurs: 30 %;'}
+              '2025-01-01': &id035 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-121, article_reference: article
+                  51, excerpt: '1° pour les rémunérations des travailleurs: 30 %;', effective_to: '2025-12-31'}
         belgium_pit_pilot_article_130_first_bracket_rate:
           values:
             '2025-01-01': {value: 0.25}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_130_first_bracket_rate
@@ -2817,10 +2784,11 @@ statutes:
                   130, excerpt: 'L''impôt de base est fixé à: 25 % pour la tranche de revenus de 0,01 euros à 16.320 euros
                   (montant indexé); 40 % pour la tranche de 16.320 euros (montant indexé) à 28.800 euros (montant indexé);
                   45 % pour la tranche de 28.800 euros (montant indexé) à 49.840 euros (montant indexé); 50 % pour la tranche
-                  supérieure à 49.840 euros (montant indexé).'}
+                  supérieure à 49.840 euros (montant indexé).', effective_to: '2025-12-31'}
         belgium_pit_pilot_article_130_second_bracket_rate:
           values:
             '2025-01-01': {value: 0.40}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_130_second_bracket_rate
@@ -2829,6 +2797,7 @@ statutes:
         belgium_pit_pilot_article_130_third_bracket_rate:
           values:
             '2025-01-01': {value: 0.45}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_130_third_bracket_rate
@@ -2837,6 +2806,7 @@ statutes:
         belgium_pit_pilot_article_130_top_bracket_rate:
           values:
             '2025-01-01': {value: 0.50}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_130_top_bracket_rate
@@ -2845,6 +2815,7 @@ statutes:
         belgium_pit_pilot_article_134_first_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.25}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_134_first_tax_free_amount_rate
@@ -2856,10 +2827,11 @@ statutes:
                   40 % pour la tranche de la quotité du revenu exemptée d''impôt de 16.320 euros (montant indexé) à 27.190
                   euros (montant indexé); 45 % pour la tranche de la quotité du revenu exemptée d''impôt de 27.190 euros (montant
                   indexé) à 49.840 euros (montant indexé); 50 % pour la tranche de la quotité du revenu exemptée d''impôt
-                  supérieure à 49.840 euros (montant indexé).'}
+                  supérieure à 49.840 euros (montant indexé).', effective_to: '2025-12-31'}
         belgium_pit_pilot_article_134_second_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.30}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_134_second_tax_free_amount_rate
@@ -2868,6 +2840,7 @@ statutes:
         belgium_pit_pilot_article_134_third_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.40}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_134_third_tax_free_amount_rate
@@ -2876,6 +2849,7 @@ statutes:
         belgium_pit_pilot_article_134_fourth_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.45}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_134_fourth_tax_free_amount_rate
@@ -2884,6 +2858,7 @@ statutes:
         belgium_pit_pilot_article_134_top_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.50}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/pilot_worker_oracle_pipeline.yaml
             rule_id: belgium_pit_pilot_article_134_top_tax_free_amount_rate
@@ -2913,6 +2888,7 @@ statutes:
         belgium_pit_article_130_first_bracket_rate:
           values:
             '2025-01-01': {value: 0.25}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/rate_scale.yaml
             rule_id: belgium_pit_article_130_first_bracket_rate
@@ -2921,6 +2897,7 @@ statutes:
         belgium_pit_article_130_second_bracket_rate:
           values:
             '2025-01-01': {value: 0.40}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/rate_scale.yaml
             rule_id: belgium_pit_article_130_second_bracket_rate
@@ -2929,6 +2906,7 @@ statutes:
         belgium_pit_article_130_third_bracket_rate:
           values:
             '2025-01-01': {value: 0.45}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/rate_scale.yaml
             rule_id: belgium_pit_article_130_third_bracket_rate
@@ -2937,6 +2915,7 @@ statutes:
         belgium_pit_article_130_top_bracket_rate:
           values:
             '2025-01-01': {value: 0.50}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/rate_scale.yaml
             rule_id: belgium_pit_article_130_top_bracket_rate
@@ -2957,28 +2936,31 @@ statutes:
         belgium_pit_base_tax_free_amount:
           values:
             '2025-01-01': {value: 10910}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_base_tax_free_amount
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-181, article_reference: article
                   131, excerpt: 'Pour le calcul de l''impôt, un montant de base de 10.910 euros (montant indexé) est exempté
-                  d''impôt.'}
+                  d''impôt.', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_taxpayer_disability_tax_free_increase:
           values:
             '2025-01-01': {value: 1980}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_taxpayer_disability_tax_free_increase
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-181, article_reference: article
                   131, excerpt: Ce montant est majoré de 1.980 euros (montant indexé) lorsque le contribuable est atteint
-                  d'un handicap.}
+                  d'un handicap., effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_one_child_tax_free_increase:
           values:
             '2025-01-01': {value: 1980}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_one_child_tax_free_increase
@@ -2989,11 +2971,12 @@ statutes:
                   (montant indexé); 3° pour trois enfants: 11.440 euros (montant indexé); 4° pour quatre enfants: 18.510 euros
                   (montant indexé); 5° pour plus de quatre enfants: 18.510 euros (montant indexé) majorés de 7.070 euros (montant
                   indexé) par enfant au-delà du quatrième; 6° un montant supplémentaire de 740 euros (montant indexé) pour
-                  chaque enfant n''ayant pas atteint l''âge de 3 ans'}
+                  chaque enfant n''ayant pas atteint l''âge de 3 ans', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_two_children_tax_free_increase:
           values:
             '2025-01-01': {value: 5110}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_two_children_tax_free_increase
@@ -3003,6 +2986,7 @@ statutes:
         belgium_pit_three_children_tax_free_increase:
           values:
             '2025-01-01': {value: 11440}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_three_children_tax_free_increase
@@ -3012,50 +2996,55 @@ statutes:
         belgium_pit_additional_child_after_four_tax_free_increase:
           values:
             '2025-01-01': {value: 7070}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_additional_child_after_four_tax_free_increase
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-182, article_reference: article
                   132, excerpt: '5° pour plus de quatre enfants: 18.510 euros (montant indexé) majorés de 7.070 euros (montant
-                  indexé) par enfant au-delà du quatrième;'}
+                  indexé) par enfant au-delà du quatrième;', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_child_under_3_tax_free_increase:
           values:
             '2025-01-01': {value: 740}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_child_under_3_tax_free_increase
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-182, article_reference: article
                   132, excerpt: 6° un montant supplémentaire de 740 euros (montant indexé) pour chaque enfant n'ayant pas
-                  atteint l'âge de 3 ans au 1er janvier de l'exercice d'imposition}
+                  atteint l'âge de 3 ans au 1er janvier de l'exercice d'imposition, effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_dependent_elderly_tax_free_increase:
           values:
             '2025-01-01': {value: 5950}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_dependent_elderly_tax_free_increase
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-182, article_reference: article
                   132, excerpt: '7° pour chaque personne à charge visée à l''article 136, 2° et 3°, qui est dans une situation
-                  de dépendance et qui a atteint l''âge de 66 ans: 5.950 euros (montant indexé);'}
+                  de dépendance et qui a atteint l''âge de 66 ans: 5.950 euros (montant indexé);', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_other_dependent_tax_free_increase:
           values:
             '2025-01-01': {value: 1980}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount.yaml
             rule_id: belgium_pit_other_dependent_tax_free_increase
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-182, article_reference: article
-                  132, excerpt: '8° pour chaque autre personne à charge: 1.980 euros (montant indexé).'}
+                  132, excerpt: '8° pour chaque autre personne à charge: 1.980 euros (montant indexé).', effective_to: '2025-12-31'}
             unit: EUR
       tax_free_amount_tax:
         belgium_pit_article_134_first_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.25}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount_tax.yaml
             rule_id: belgium_pit_article_134_first_tax_free_amount_rate
@@ -3064,6 +3053,7 @@ statutes:
         belgium_pit_article_134_second_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.30}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount_tax.yaml
             rule_id: belgium_pit_article_134_second_tax_free_amount_rate
@@ -3072,6 +3062,7 @@ statutes:
         belgium_pit_article_134_third_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.40}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount_tax.yaml
             rule_id: belgium_pit_article_134_third_tax_free_amount_rate
@@ -3080,6 +3071,7 @@ statutes:
         belgium_pit_article_134_fourth_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.45}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount_tax.yaml
             rule_id: belgium_pit_article_134_fourth_tax_free_amount_rate
@@ -3088,6 +3080,7 @@ statutes:
         belgium_pit_article_134_top_tax_free_amount_rate:
           values:
             '2025-01-01': {value: 0.50}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount_tax.yaml
             rule_id: belgium_pit_article_134_top_tax_free_amount_rate
@@ -3096,6 +3089,7 @@ statutes:
         belgium_pit_article_134_child_tax_credit_cap_per_child:
           values:
             '2025-01-01': {value: 570}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_free_amount_tax.yaml
             rule_id: belgium_pit_article_134_child_tax_credit_cap_per_child
@@ -3103,18 +3097,9 @@ statutes:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-185, article_reference: article
                   134, excerpt: 'Le crédit d''impôt visé à l''alinéa 1er ne peut pas excéder: - 570 euros (montant indexé)
                   par enfant à charge pour lequel l''article 132bis n''est pas appliqué; - la moitié du montant mentionné
-                  au premier tiret par enfant pour lequel l''article 132bis est appliqué.'}
+                  au premier tiret par enfant pour lequel l''article 132bis est appliqué.', effective_to: '2025-12-31'}
             unit: EUR
       tax_reductions_and_credits:
-        belgium_pit_article_1452_general_reduction_rate:
-          values:
-            '2025-01-01': {value: 0.30}
-          metadata:
-            source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
-            rule_id: belgium_pit_article_1452_general_reduction_rate
-            provenance:
-              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-193, article_reference: article
-                  145/2, excerpt: La réduction d'impôt est égale à 30 % des dépenses réellement payées.}
         belgium_pit_article_1458_higher_pension_savings_rate:
           values:
             '2025-01-01': {value: 0.25}
@@ -3128,35 +3113,40 @@ statutes:
         belgium_pit_article_1458_standard_pension_savings_ceiling:
           values:
             '2025-01-01': {value: 1050}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_1458_standard_pension_savings_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-200, article_reference: article
                   145/8, excerpt: Le montant pris en considération pour la réduction est limité à 1.050 euros (montant indexé)
-                  par période imposable.}
+                  par période imposable., effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_1458_higher_pension_savings_ceiling:
           values:
             '2025-01-01': {value: 1350}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_1458_higher_pension_savings_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-200, article_reference: article
                   145/8, excerpt: 'le contribuable peut choisir de prendre en considération pour la réduction d''impôt un
-                  montant plus élevé que le montant visé à l''alinéa 2, avec un maximum de 1.350 euros (montant indexé).'}
+                  montant plus élevé que le montant visé à l''alinéa 2, avec un maximum de 1.350 euros (montant indexé).',
+                effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_1457_employer_share_ceiling:
           values:
             '2025-01-01': {value: 840}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_1457_employer_share_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-199, article_reference: article
                   145/7, excerpt: 'Les sommes affectées à la libération d''actions ou parts, ne sont prises en considération
-                  pour la réduction qu''à concurrence d''un montant de 840 euros (montant indexé) par période imposable.'}
+                  pour la réduction qu''à concurrence d''un montant de 840 euros (montant indexé) par période imposable.',
+                effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14531_home_security_reduction_ceiling:
           values:
@@ -3172,12 +3162,14 @@ statutes:
         belgium_pit_article_14532_development_fund_minimum_subscription:
           values:
             '2025-01-01': {value: 420}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14532_development_fund_minimum_subscription
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-226, article_reference: article
-                  145/32, excerpt: Les sommes versées doivent réellement s'élever à un minimum de 420 euros (montant indexé).}
+                  145/32, excerpt: Les sommes versées doivent réellement s'élever à un minimum de 420 euros (montant indexé).,
+                effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14532_development_fund_rate:
           values:
@@ -3186,28 +3178,32 @@ statutes:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14532_development_fund_rate
             provenance:
-              '2025-01-01': &id032 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-226, article_reference: article
+              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-226, article_reference: article
                   145/32, excerpt: 'La réduction d''impôt est égale à 5 % des paiements réellement faits, avec un maximum
                   de 350 euros (montant indexé) par période imposable.'}
         belgium_pit_article_14532_development_fund_reduction_ceiling:
           values:
             '2025-01-01': {value: 350}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14532_development_fund_reduction_ceiling
             provenance:
-              '2025-01-01': *id032
+              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-226, article_reference: article
+                  145/32, excerpt: 'La réduction d''impôt est égale à 5 % des paiements réellement faits, avec un maximum
+                  de 350 euros (montant indexé) par période imposable.', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14533_gift_minimum:
           values:
             '2025-01-01': {value: 40}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14533_gift_minimum
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-229, article_reference: article
                   145/33, excerpt: La réduction d'impôt pour les libéralités visées à l'alinéa 1er est accordée à condition
-                  qu'elles atteignent au moins 40 euros (montant indexé)}
+                  qu'elles atteignent au moins 40 euros (montant indexé), effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14533_gift_net_income_cap_rate:
           values:
@@ -3216,18 +3212,22 @@ statutes:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14533_gift_net_income_cap_rate
             provenance:
-              '2025-01-01': &id033 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-229, article_reference: article
+              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-229, article_reference: article
                   145/33, excerpt: 'Le montant total des libéralités pour lequel la réduction d''impôt est accordée ne peut
                   excéder par période imposable ni 10 % de l''ensemble des revenus nets, à l''exclusion des revenus qui sont
                   imposés conformément à l''article 171 ni 420.930 euros (montant indexé).'}
         belgium_pit_article_14533_gift_absolute_cap:
           values:
             '2025-01-01': {value: 420930}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14533_gift_absolute_cap
             provenance:
-              '2025-01-01': *id033
+              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-229, article_reference: article
+                  145/33, excerpt: 'Le montant total des libéralités pour lequel la réduction d''impôt est accordée ne peut
+                  excéder par période imposable ni 10 % de l''ensemble des revenus nets, à l''exclusion des revenus qui sont
+                  imposés conformément à l''article 171 ni 420.930 euros (montant indexé).', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14533_gift_reduction_rate:
           values:
@@ -3241,13 +3241,14 @@ statutes:
         belgium_pit_article_14534_domestic_employee_minimum_remuneration:
           values:
             '2025-01-01': {value: 4920}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14534_domestic_employee_minimum_remuneration
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-231, article_reference: article
                   145/34, excerpt: les rémunérations atteignent au moins 4.920 euros (montant indexé) par période imposable
-                  et sont soumises au régime de la sécurité sociale}
+                  et sont soumises au régime de la sécurité sociale, effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14534_domestic_employee_base_rate:
           values:
@@ -3256,29 +3257,34 @@ statutes:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14534_domestic_employee_base_rate
             provenance:
-              '2025-01-01': &id034 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-231, article_reference: article
+              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-231, article_reference: article
                   145/34, excerpt: Le montant pour lequel la réduction d'impôt est accordée est égal à 50 % des rémunérations
                   payées ou attribuées au cours de la période imposable et ne peut excéder 8.420 euros (montant indexé) par
                   période imposable.}
         belgium_pit_article_14534_domestic_employee_base_ceiling:
           values:
             '2025-01-01': {value: 8420}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14534_domestic_employee_base_ceiling
             provenance:
-              '2025-01-01': *id034
+              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-231, article_reference: article
+                  145/34, excerpt: Le montant pour lequel la réduction d'impôt est accordée est égal à 50 % des rémunérations
+                  payées ou attribuées au cours de la période imposable et ne peut excéder 8.420 euros (montant indexé) par
+                  période imposable., effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14535_childcare_daily_ceiling:
           values:
             '2025-01-01': {value: 16.90}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14535_childcare_daily_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-233, article_reference: article
                   145/35, excerpt: 'Le montant maximum des dépenses à prendre en considération pour la réduction s''élève
-                  à 16,90 euros (montant indexé) par jour de garde et par enfant.'}
+                  à 16,90 euros (montant indexé) par jour de garde et par enfant.', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14535_childcare_reduction_rate:
           values:
@@ -3290,17 +3296,6 @@ statutes:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-233, article_reference: article
                   145/35, excerpt: 'La réduction d''impôt est égale à 45 % des dépenses réellement faites, limitées le cas
                   échéant conformément à l''alinéa précédent.'}
-        belgium_pit_article_14535_childcare_complementary_rate:
-          values:
-            '2025-01-01': {value: 0.30}
-          metadata:
-            source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
-            rule_id: belgium_pit_article_14535_childcare_complementary_rate
-            provenance:
-              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-233, article_reference: article
-                  145/35, excerpt: 'une réduction d''impôt complémentaire est octroyée qui est calculée au taux de: 1° lorsque
-                  le montant du supplément additionnel est déterminé conformément à l''article 133, alinéa 3, premier tiret:
-                  30 %;'}
         belgium_pit_article_14548_adoption_rate:
           values:
             '2025-01-01': {value: 0.20}
@@ -3313,23 +3308,26 @@ statutes:
         belgium_pit_article_14548_adoption_reduction_ceiling:
           values:
             '2025-01-01': {value: 6730}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14548_adoption_reduction_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-249, article_reference: article
-                  145/48, excerpt: Elle ne peut s'élever à plus de 6.730 euros (montant indexé) par procédure d'adoption.}
+                  145/48, excerpt: Elle ne peut s'élever à plus de 6.730 euros (montant indexé) par procédure d'adoption.,
+                effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14549_legal_protection_premium_ceiling:
           values:
             '2025-01-01': {value: 330}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_14549_legal_protection_premium_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-250, article_reference: article
                   145/49, excerpt: Les paiements visés à l'alinéa 1er ne sont pris en considération qu'à concurrence d'un
-                  montant de 330 euros (montant indexé) par période imposable.}
+                  montant de 330 euros (montant indexé) par période imposable., effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_14549_legal_protection_rate:
           values:
@@ -3343,70 +3341,78 @@ statutes:
         belgium_pit_article_147_basic_replacement_reduction:
           values:
             '2025-01-01': {value: 2219.27}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_147_basic_replacement_reduction
             provenance:
-              '2025-01-01': &id035 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-253, article_reference: article
+              '2025-01-01': &id032 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-253, article_reference: article
                   147, excerpt: 'une réduction de base de 2.219,27 euros (montant indexé) et une réduction additionnelle de
-                  457,23 euros (montant indexé);'}
+                  457,23 euros (montant indexé);', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_147_additional_replacement_reduction:
           values:
             '2025-01-01': {value: 457.23}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_147_additional_replacement_reduction
             provenance:
-              '2025-01-01': *id035
+              '2025-01-01': *id032
             unit: EUR
         belgium_pit_article_147_sickness_invalidity_reduction:
           values:
             '2025-01-01': {value: 2977.93}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_147_sickness_invalidity_reduction
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-253, article_reference: article
                   147, excerpt: 'lorsque le revenu net se compose exclusivement d''indemnités légales d''assurance en cas
-                  de maladie ou d''invalidité: 2.977,93 euros (montant indexé);'}
+                  de maladie ou d''invalidité: 2.977,93 euros (montant indexé);', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_151_unemployment_phaseout_start:
           values:
             '2025-01-01': {value: 28780}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_151_unemployment_phaseout_start
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-255, article_reference: article
                   151, excerpt: 'Lorsque le revenu imposable est compris entre 28.780 euros (montant indexé) et 35.930 euros
-                  (montant indexé), ces réductions ne sont accordées qu''à concurrence d''une quotité déterminée'}
+                  (montant indexé), ces réductions ne sont accordées qu''à concurrence d''une quotité déterminée', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_151_unemployment_phaseout_end:
           values:
             '2025-01-01': {value: 35930}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_151_unemployment_phaseout_end
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-255, article_reference: article
                   151, excerpt: 'Lorsque le revenu imposable atteint ou dépasse 35.930 euros (montant indexé), les réductions
-                  pour allocations de chômage autres que celles qui sont attribuées aux chômeurs âgés de 58 ans ou plus'}
+                  pour allocations de chômage autres que celles qui sont attribuées aux chômeurs âgés de 58 ans ou plus',
+                effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_1511_additional_phaseout_start:
           values:
             '2025-01-01': {value: 19630}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_1511_additional_phaseout_start
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-255, article_reference: article
                   151/1, excerpt: 'Lorsque le revenu imposable est compris entre 19.630 euros (montant indexé) et 28.780 euros
-                  (montant indexé), ces réductions ne sont accordées qu''à concurrence d''une quotité déterminée'}
+                  (montant indexé), ces réductions ne sont accordées qu''à concurrence d''une quotité déterminée', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_1511_additional_phaseout_end:
           values:
             '2025-01-01': {value: 28780}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_1511_additional_phaseout_end
@@ -3414,29 +3420,31 @@ statutes:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-255, article_reference: article
                   151/1, excerpt: Les réductions additionnelles pour pensions et autres revenus de remplacement et pour allocations
                   de chômage ne sont pas accordées lorsque le revenu imposable s'élève à 28.780 euros (montant indexé) ou
-                  plus.}
+                  plus., effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_152_replacement_phaseout_start:
           values:
             '2025-01-01': {value: 28780}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_152_replacement_phaseout_start
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-256, article_reference: article
                   152, excerpt: 'Lorsque le revenu imposable est compris entre 28.780 euros (montant indexé) et 57.560 euros
-                  (montant indexé), cette limite du tiers est majorée'}
+                  (montant indexé), cette limite du tiers est majorée', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_152_replacement_phaseout_end:
           values:
             '2025-01-01': {value: 57560}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_152_replacement_phaseout_end
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-256, article_reference: article
                   152, excerpt: 'Lorsque le revenu imposable atteint ou dépasse 57.560 euros (montant indexé), les réductions
-                  autres que celles visées aux articles 151 et 151/1 ne sont accordées qu''à concurrence d''un tiers.'}
+                  autres que celles visées aux articles 151 et 151/1 ne sont accordées qu''à concurrence d''un tiers.', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_289bis_self_employed_investment_credit_rate:
           values:
@@ -3445,7 +3453,7 @@ statutes:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289bis_self_employed_investment_credit_rate
             provenance:
-              '2025-01-01': &id036 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-512, article_reference: article
+              '2025-01-01': &id033 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-512, article_reference: article
                   289bis, excerpt: 'il est accordé un crédit d''impôt de 10 %, avec un maximum de 3.750 euros, de l''excédent
                   que représente'}
         belgium_pit_article_289bis_self_employed_investment_credit_ceiling:
@@ -3455,125 +3463,115 @@ statutes:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289bis_self_employed_investment_credit_ceiling
             provenance:
-              '2025-01-01': *id036
+              '2025-01-01': *id033
             unit: EUR
         belgium_pit_article_289ter_activity_income_lower_threshold:
           values:
             '2025-01-01': {value: 6550}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_activity_income_lower_threshold
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-513, article_reference: article
                   289ter, excerpt: 'Pour donner droit au crédit d''impôt, le montant des revenus d''activités doit être supérieur
-                  à 6.550 euros (montant indexé).'}
+                  à 6.550 euros (montant indexé).', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_289ter_activity_income_plateau_start:
           values:
             '2025-01-01': {value: 8740}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_activity_income_plateau_start
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-514, article_reference: article
                   289ter, excerpt: 'lorsque le montant des revenus d''activités s''élève à plus de 6.550 euros (montant indexé)
-                  tout en ne dépassent pas 8.740 euros (montant indexé): 880 euros (montant indexé)'}
+                  tout en ne dépassent pas 8.740 euros (montant indexé): 880 euros (montant indexé)', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_289ter_activity_income_plateau_end:
           values:
             '2025-01-01': {value: 21860}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_activity_income_plateau_end
             provenance:
-              '2025-01-01': &id037 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-514, article_reference: article
+              '2025-01-01': &id034 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-514, article_reference: article
                   289ter, excerpt: 'lorsque le montant des revenus d''activités s''élève à plus de 8.740 euros (montant indexé)
-                  tout en ne dépassant pas 21.860 euros (montant indexé): 880 euros (montant indexé);'}
+                  tout en ne dépassant pas 21.860 euros (montant indexé): 880 euros (montant indexé);', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_289ter_activity_income_upper_threshold:
           values:
             '2025-01-01': {value: 28420}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_activity_income_upper_threshold
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-514, article_reference: article
                   289ter, excerpt: 'lorsque le montant des revenus d''activités s''élève à plus de 21.860 euros (montant indexé)
-                  tout en ne dépassant pas 28.420 euros (montant indexé): 880 euros (montant indexé)'}
+                  tout en ne dépassant pas 28.420 euros (montant indexé): 880 euros (montant indexé)', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_289ter_standard_credit:
           values:
             '2025-01-01': {value: 880}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_standard_credit
             provenance:
-              '2025-01-01': *id037
+              '2025-01-01': *id034
             unit: EUR
         belgium_pit_article_289ter_assisting_spouse_credit:
           values:
             '2025-01-01': {value: 400}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_assisting_spouse_credit
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-514, article_reference: article
                   289ter, excerpt: 'le montant de 880 euros (montant indexé) est chaque fois remplacé par: 1° le montant de
-                  400 euros (montant indexé) pour les conjoints aidants visés à l''article 33, alinéa 1er'}
+                  400 euros (montant indexé) pour les conjoints aidants visés à l''article 33, alinéa 1er', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_289ter_public_worker_credit:
           values:
             '2025-01-01': {value: 970}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter_public_worker_credit
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-514, article_reference: article
                   289ter, excerpt: 2° le montant de 970 euros (montant indexé) pour les travailleurs qui autrement qu'en vertu
-                  d'un contrat de travail exécutent des prestations de travail dans le secteur public.}
+                  d'un contrat de travail exécutent des prestations de travail dans le secteur public., effective_to: '2025-12-31'}
             unit: EUR
-        belgium_pit_article_289ter1_work_bonus_a_rate:
-          values:
-            '2025-01-01': {value: 0.3314}
-          metadata:
-            source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
-            rule_id: belgium_pit_article_289ter1_work_bonus_a_rate
-            provenance:
-              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-515, article_reference: article
-                  289ter/1, excerpt: 'Le crédit d''impôt est égal à: - 33,14 % du montant du volet A de la réduction des cotisations
-                  personnelles de sécurité sociale réellement accordée'}
-        belgium_pit_article_289ter1_work_bonus_b_rate:
-          values:
-            '2025-01-01': {value: 0.5254}
-          metadata:
-            source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
-            rule_id: belgium_pit_article_289ter1_work_bonus_b_rate
-            provenance:
-              '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-515, article_reference: article
-                  289ter/1, excerpt: 'et - 52,54 % du montant du volet B de la réduction des cotisations personnelles de sécurité
-                  sociale réellement accordée'}
         belgium_pit_article_289ter1_work_bonus_credit_ceiling:
           values:
             '2025-01-01': {value: 1540}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/individual/tax_reductions_and_credits.yaml
             rule_id: belgium_pit_article_289ter1_work_bonus_credit_ceiling
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-515, article_reference: article
-                  289ter/1, excerpt: Le crédit d'impôt ne peut excéder par période imposable 1.540 euros (montant indexé).}
+                  289ter/1, excerpt: Le crédit d'impôt ne peut excéder par période imposable 1.540 euros (montant indexé).,
+                effective_to: '2025-12-31'}
             unit: EUR
     movable_withholding:
       rates:
         belgium_regulated_savings_deposit_interest_exemption_amount:
           values:
             '2025-01-01': {value: 1050}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/movable_withholding/rates.yaml
             rule_id: belgium_regulated_savings_deposit_interest_exemption_amount
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-69, article_reference: article
                   21, excerpt: la première tranche de 1.050 euros (montant indexé) par an des revenus afférents aux dépôts
-                  d'épargne}
+                  d'épargne, effective_to: '2025-12-31'}
             unit: EUR
         belgium_movable_withholding_general_rate:
           values:
@@ -3598,122 +3596,135 @@ statutes:
         belgium_pit_article_51_employee_forfait_rate:
           values:
             '2025-01-01': {value: 0.30}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_employee_forfait_rate
             provenance:
-              '2025-01-01': *id038
+              '2025-01-01': *id035
         belgium_pit_article_51_company_director_forfait_rate:
           values:
             '2025-01-01': {value: 0.03}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_company_director_forfait_rate
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-121, article_reference: article
-                  51, excerpt: '2° pour les rémunérations des dirigeants d''entreprise: 3 %;'}
+                  51, excerpt: '2° pour les rémunérations des dirigeants d''entreprise: 3 %;', effective_to: '2025-12-31'}
         belgium_pit_article_51_assisting_spouse_forfait_rate:
           values:
             '2025-01-01': {value: 0.05}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_assisting_spouse_forfait_rate
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-121, article_reference: article
-                  51, excerpt: '3° les rémunérations des conjoints aidants: 5 %;'}
+                  51, excerpt: '3° les rémunérations des conjoints aidants: 5 %;', effective_to: '2025-12-31'}
         belgium_pit_article_51_profit_first_threshold:
           values:
             '2025-01-01': {value: 7540}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_first_threshold
             provenance:
-              '2025-01-01': &id039 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-121, article_reference: article
-                  51, excerpt: '4° pour les profits: a) 28,7 % de la première tranche de 7.540 euros (montant indexé);'}
+              '2025-01-01': &id036 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-121, article_reference: article
+                  51, excerpt: '4° pour les profits: a) 28,7 % de la première tranche de 7.540 euros (montant indexé);', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_51_profit_second_threshold:
           values:
             '2025-01-01': {value: 14970}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_second_threshold
             provenance:
-              '2025-01-01': &id040 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
-                  51, excerpt: b) 10 % de la tranche de 7.540 euros (montant indexé) à 14.970 euros (montant indexé);}
+              '2025-01-01': &id037 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
+                  51, excerpt: b) 10 % de la tranche de 7.540 euros (montant indexé) à 14.970 euros (montant indexé);, effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_51_profit_third_threshold:
           values:
             '2025-01-01': {value: 24920}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_third_threshold
             provenance:
-              '2025-01-01': &id041 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
-                  51, excerpt: c) 5 % de la tranche de 14.970 euros (montant indexé) à 24.920 euros (montant indexé);}
+              '2025-01-01': &id038 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
+                  51, excerpt: c) 5 % de la tranche de 14.970 euros (montant indexé) à 24.920 euros (montant indexé);, effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_51_profit_first_rate:
           values:
             '2025-01-01': {value: 0.287}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_first_rate
             provenance:
-              '2025-01-01': *id039
+              '2025-01-01': *id036
         belgium_pit_article_51_profit_second_rate:
           values:
             '2025-01-01': {value: 0.10}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_second_rate
             provenance:
-              '2025-01-01': *id040
+              '2025-01-01': *id037
         belgium_pit_article_51_profit_third_rate:
           values:
             '2025-01-01': {value: 0.05}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_third_rate
             provenance:
-              '2025-01-01': *id041
+              '2025-01-01': *id038
         belgium_pit_article_51_profit_top_rate:
           values:
             '2025-01-01': {value: 0.03}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_profit_top_rate
             provenance:
               '2025-01-01': {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
-                  51, excerpt: d) 3 % de la tranche excédant 24.920 euros (montant indexé).}
+                  51, excerpt: d) 3 % de la tranche excédant 24.920 euros (montant indexé)., effective_to: '2025-12-31'}
         belgium_pit_article_51_employee_and_business_profit_cap:
           values:
             '2025-01-01': {value: 5930}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_employee_and_business_profit_cap
             provenance:
-              '2025-01-01': &id042 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
+              '2025-01-01': &id039 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-122, article_reference: article
                   51, excerpt: 'Le forfait ne peut, en aucun cas, dépasser 5.930 euros (montant indexé) pour l''ensemble des
                   revenus d''une même catégorie visés à l''alinéa 2, 1° et 5°, ni 3.130 euros (montant indexé) pour l''ensemble
                   des revenus visés à l''alinéa 2, 2°, ni 5.210 euros (montant indexé) pour l''ensemble des revenus d''une
-                  même catégorie visée à l''alinéa 2, 3° et 4°.'}
+                  même catégorie visée à l''alinéa 2, 3° et 4°.', effective_to: '2025-12-31'}
             unit: EUR
         belgium_pit_article_51_company_director_cap:
           values:
             '2025-01-01': {value: 3130}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_company_director_cap
             provenance:
-              '2025-01-01': *id042
+              '2025-01-01': *id039
             unit: EUR
         belgium_pit_article_51_assisting_spouse_and_profit_cap:
           values:
             '2025-01-01': {value: 5210}
+            '2026-01-01': {value: null}
           metadata:
             source_module: be/statutes/income_tax/professional_expenses/article_51_forfaits.yaml
             rule_id: belgium_pit_article_51_assisting_spouse_and_profit_cap
             provenance:
-              '2025-01-01': *id042
+              '2025-01-01': *id039
             unit: EUR
   loi:
     x_31393738:
@@ -4133,7 +4144,7 @@ statutes:
           source_module: be/statutes/property_tax/immovable_withholding.yaml
           rule_id: belgium_immovable_withholding_disability_reduction_scalar_limit
           provenance:
-            '2026-01-01': &id043 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-447, article_reference: article
+            '2026-01-01': &id040 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-447, article_reference: article
                 257, excerpt: Cette réduction est égale à 20 % pour un grand invalide et à 10 % pour une personne handicapée}
       belgium_immovable_withholding_disability_reduction_scalar_limit_2:
         values:
@@ -4142,7 +4153,7 @@ statutes:
           source_module: be/statutes/property_tax/immovable_withholding.yaml
           rule_id: belgium_immovable_withholding_disability_reduction_scalar_limit_2
           provenance:
-            '2026-01-01': *id043
+            '2026-01-01': *id040
       belgium_immovable_withholding_family_reduction_scalar_limit:
         values:
           '2026-01-01': {value: 0.10}
@@ -4150,7 +4161,7 @@ statutes:
           source_module: be/statutes/property_tax/immovable_withholding.yaml
           rule_id: belgium_immovable_withholding_family_reduction_scalar_limit
           provenance:
-            '2026-01-01': &id044 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-447, article_reference: article
+            '2026-01-01': &id041 {corpus_citation_path: be/statute/fisconetplus/cir92/revenus-2025/page-447, article_reference: article
                 257, excerpt: Cette réduction est égale à 10 % pour chaque enfant à charge non handicapé et à 20 % pour chaque
                 personne à charge handicapée}
       belgium_immovable_withholding_family_reduction_scalar_limit_2:
@@ -4160,7 +4171,7 @@ statutes:
           source_module: be/statutes/property_tax/immovable_withholding.yaml
           rule_id: belgium_immovable_withholding_family_reduction_scalar_limit_2
           provenance:
-            '2026-01-01': *id044
+            '2026-01-01': *id041
   social_integration:
     eligibility:
       belgium_social_integration_adult_age_years:
@@ -4405,7 +4416,7 @@ statutes:
           source_module: be/statutes/social_security/non_labour_income_contributions.yaml
           rule_id: belgium_pension_solidarity_article_68_family_second_threshold_base
           provenance:
-            '2019-03-01': &id045 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/68, article_reference: article
+            '2019-03-01': &id042 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/68, article_reference: article
                 68, excerpt: '= Totaal maandelijks brutobedrag van de pensioenen en andere voordelen:
 
                 P = Montant total mensuel brut de l''ensemble des pensions et autres avantages:
@@ -4451,7 +4462,7 @@ statutes:
           source_module: be/statutes/social_security/non_labour_income_contributions.yaml
           rule_id: belgium_pension_solidarity_article_68_family_fourth_threshold_base
           provenance:
-            '2019-03-01': *id045
+            '2019-03-01': *id042
             '2025-01-01': {corpus_citation_path: be/guidance/sfp/pension-withholding/2025/ami-and-solidarity-contribution/block-12,
               article_reference: article 68, excerpt: 'À partir de 4 129,76 €'}
           unit: EUR
@@ -4464,15 +4475,6 @@ statutes:
           provenance:
             '2002-01-01': {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/68, article_reference: article
                 68, excerpt: une retenue égale à 2 p.c. du montant brut du capital}
-      belgium_health_insurance_article_191_pension_withholding_rate:
-        values:
-          '2025-01-01': {value: 0.0355}
-        metadata:
-          source_module: be/statutes/social_security/non_labour_income_contributions.yaml
-          rule_id: belgium_health_insurance_article_191_pension_withholding_rate
-          provenance:
-            '2025-01-01': {corpus_citation_path: be/statute/loi/1994/07/14/1994071451/article/191, article_reference: article
-                191, excerpt: 'le produit d''une retenue de 3,55 % effectuée sur les pensions légales'}
       belgium_rd33_invalidity_prepension_withholding_rate:
         values:
           '1982-04-01': {value: 0.035}
@@ -4489,7 +4491,7 @@ statutes:
           source_module: be/statutes/social_security/non_labour_income_contributions.yaml
           rule_id: belgium_rd33_base_monthly_floor_without_family_charge
           provenance:
-            '2006-04-01': &id046 {corpus_citation_path: be/regulation/arrete/1982/03/30/1982000477/article/1, article_reference: article
+            '2006-04-01': &id043 {corpus_citation_path: be/regulation/arrete/1982/03/30/1982000477/article/1, article_reference: article
                 1, excerpt: '5° sur l''allocation de chômage majorée d''une indemnité complémentaire accordée en application
                 de l''arrêté royal du 19 septembre 1980 relatif au droit aux allocations de chômage et aux indemnités complémentaires
                 des travailleurs frontaliers âgés licenciés ou mis en chômage.
@@ -4506,7 +4508,7 @@ statutes:
           source_module: be/statutes/social_security/non_labour_income_contributions.yaml
           rule_id: belgium_rd33_family_charge_monthly_floor_increment
           provenance:
-            '2006-04-01': *id046
+            '2006-04-01': *id043
           unit: EUR
     special_contribution:
       belgium_special_social_security_article_108_second_threshold:
@@ -4516,7 +4518,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_second_threshold
           provenance:
-            '2022-01-01': &id047 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
+            '2022-01-01': &id044 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
                 108, excerpt: 'se situe dans la tranche de 18 592,02 euros à 21 070,96 euros : à 5 p.c. sur la partie du revenu
                 du ménage supérieure à 18 592,02 euros'}
           unit: EUR
@@ -4527,7 +4529,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_single_third_threshold
           provenance:
-            '2022-01-01': &id048 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
+            '2022-01-01': &id045 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
                 108, excerpt: 'se situe dans la tranche de 21 070,97 euros à 37 344,00 euros : à 123,95 euros augmentés de
                 1,3 p.c. sur la partie du revenu du ménage supérieure à 21 070,96 euros'}
           unit: EUR
@@ -4538,7 +4540,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_joint_plateau_upper_threshold
           provenance:
-            '2022-01-01': &id051 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
+            '2022-01-01': &id048 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
                 108, excerpt: 'se situe dans la tranche de 60 181,96 euros à 74 688,00 euros : à 632,39 euros'}
           unit: EUR
       belgium_special_social_security_article_108_joint_top_threshold:
@@ -4548,7 +4550,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_joint_top_threshold
           provenance:
-            '2022-01-01': &id050 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
+            '2022-01-01': &id047 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
                 108, excerpt: 'se situe dans la tranche de 74 688,01 euros à 81 944,00 euros : à 632.39 euros augmentés de
                 1,3629 p.c. sur la partie du revenu du ménage supérieure 74 688,00 euros'}
           unit: EUR
@@ -4559,7 +4561,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_first_rate
           provenance:
-            '2022-01-01': *id047
+            '2022-01-01': *id044
       belgium_special_social_security_article_108_second_rate:
         values:
           '2022-01-01': {value: 0.013}
@@ -4567,7 +4569,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_second_rate
           provenance:
-            '2022-01-01': *id048
+            '2022-01-01': *id045
       belgium_special_social_security_article_108_single_third_rate:
         values:
           '2022-01-01': {value: 0.040090}
@@ -4575,7 +4577,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_single_third_rate
           provenance:
-            '2022-01-01': &id049 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
+            '2022-01-01': &id046 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/108, article_reference: article
                 108, excerpt: 'du revenu du ménage supérieure à 21 070,96 euros ;
 
                 - se situe dans la tranche de 37 344,01 euros à [
@@ -4616,7 +4618,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_single_fourth_rate
           provenance:
-            '2022-01-01': *id049
+            '2022-01-01': *id046
       belgium_special_social_security_article_108_joint_top_rate:
         values:
           '2022-01-01': {value: 0.013629}
@@ -4624,7 +4626,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_joint_top_rate
           provenance:
-            '2022-01-01': *id050
+            '2022-01-01': *id047
       belgium_special_social_security_article_108_second_base_amount:
         values:
           '2022-01-01': {value: 123.95}
@@ -4632,7 +4634,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_second_base_amount
           provenance:
-            '2022-01-01': *id048
+            '2022-01-01': *id045
           unit: EUR
       belgium_special_social_security_article_108_single_third_base_amount:
         values:
@@ -4641,7 +4643,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_single_third_base_amount
           provenance:
-            '2022-01-01': *id049
+            '2022-01-01': *id046
           unit: EUR
       belgium_special_social_security_article_108_single_fourth_base_amount:
         values:
@@ -4650,7 +4652,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_single_fourth_base_amount
           provenance:
-            '2022-01-01': *id049
+            '2022-01-01': *id046
           unit: EUR
       belgium_special_social_security_article_108_joint_plateau_amount:
         values:
@@ -4659,7 +4661,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_108_joint_plateau_amount
           provenance:
-            '2022-01-01': *id051
+            '2022-01-01': *id048
           unit: EUR
       belgium_special_social_security_article_108_maximum_contribution:
         values:
@@ -4712,7 +4714,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_109_quarterly_third_threshold
           provenance:
-            '2022-04-01': &id052 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/109, article_reference: article
+            '2022-04-01': &id049 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/109, article_reference: article
                 109, excerpt: 'lorsque le salaire trimestriel à déclarer par travailleur se situe dans la tranche de 6 570,55
                 euros à 11 211,00 euros: 10,33 euros, augmentés de 1,1 p.c.'}
           unit: EUR
@@ -4723,7 +4725,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_109_quarterly_fourth_threshold
           provenance:
-            '2022-04-01': &id053 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/109, article_reference: article
+            '2022-04-01': &id050 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/109, article_reference: article
                 109, excerpt: 'lorsque le salaire trimestriel à déclarer par travailleur se situe dans la tranche de 11 211,01
                 euros à 12 300,00 euros: 27,35 euros, augmentés de 3,38 p.c.'}
           unit: EUR
@@ -4815,7 +4817,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_109_regular_second_base_amount
           provenance:
-            '2022-04-01': *id052
+            '2022-04-01': *id049
           unit: EUR
       belgium_special_social_security_article_109_regular_third_base_amount:
         values:
@@ -4824,7 +4826,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_109_regular_third_base_amount
           provenance:
-            '2022-04-01': *id053
+            '2022-04-01': *id050
           unit: EUR
       belgium_special_social_security_article_109_regular_fourth_base_amount:
         values:
@@ -4896,7 +4898,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_109_adjusted_monthly_wage_scalar_limit
           provenance:
-            '2022-04-01': &id054 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/109, article_reference: article
+            '2022-04-01': &id051 {corpus_citation_path: be/statute/loi/1994/03/30/1994021117/article/109, article_reference: article
                 109, excerpt: '§ 1, alinéa 2, de l''arrêté royal du 28 novembre 1969 pris en exécution de la loi du 27 juin
                 1969 revisant l''arrêté-loi du 28 décembre 1944 concernant la sécurité sociale des travailleurs, il est tenu
                 compte du salaire à 108 % pour l''application [
@@ -4911,7 +4913,7 @@ statutes:
           source_module: be/statutes/social_security/special_contribution.yaml
           rule_id: belgium_special_social_security_article_109_adjusted_quarterly_wage_scalar_limit
           provenance:
-            '2022-04-01': *id054
+            '2022-04-01': *id051
     workers:
       contribution_rates:
         belgium_worker_manual_pension_rate:

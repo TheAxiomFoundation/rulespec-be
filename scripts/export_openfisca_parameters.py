@@ -145,11 +145,14 @@ PERCENT = r"(?:%|p\s*\.\s*c\s*\.?|pc|pour\s+cent|procent|prozent)"
 CURRENCY = r"(?:€|EUR\b|euros?\b)"
 NUMBER_WORDS = FRENCH_NUMBER_WORD_VALUES | DUTCH_NUMBER_WORD_VALUES
 NUMBER_RE = re.compile(
-    r"(?<![\w.,])(?:\d{1,3}(?:[. \u00a0\u202f]\d{3})+|\d+)"
-    r"(?:[,.]\d+)?(?!\w|[.,]\d)"
+    r"(?<![\w.,+−-])(?P<sign>[+−-][ \u00a0\u202f]*)?"
+    r"(?P<numeral>(?:\d{1,3}(?:[. \u00a0\u202f]\d{3})+|\d+)"
+    r"(?:[,.]\d+)?)(?!\w|[.,]\d)"
     r"|\b(?:" + "|".join(map(re.escape, sorted(NUMBER_WORDS, key=len, reverse=True))) + r")\b",
     re.IGNORECASE,
 )
+ARITHMETIC_OPERAND_BEFORE = re.compile(r"[\[(]\s*[A-Z]\s*$")
+LIST_BULLET = re.compile(r"[:;]\s*(?P<dash>-)[ \u00a0\u202f]+")
 PERCENT_AFTER = re.compile(rf"\s*{PERCENT}", re.IGNORECASE)
 MONEY_AFTER = re.compile(rf"\s*\)?\s*{CURRENCY}", re.IGNORECASE)
 MONEY_BEFORE = re.compile(r"(?:€|(?:^|[;:(])\s*EUR)\s*$", re.IGNORECASE)
@@ -175,7 +178,11 @@ ARTICLE_PART = rf"\d+{ARTICLE_SUFFIX}?(?:[./-]\d+{ARTICLE_SUFFIX}?)*"
 ARTICLE_LOCATOR = re.compile(r"/(?:article|artikel)(?:/|[ -])", re.I)
 ARTICLE_PATH_RE = re.compile(rf"(?P<article>{ARTICLE_PART})(?=/[A-Za-z]|$)", re.I)
 ARTICLE_SOURCE_RE = re.compile(
-    rf"\b(?:articles?|artikels?|art\.?)\s+(?P<article>{ARTICLE_PART})(?![\w/-]|\.\d)",
+    rf"\b(?P<label>articles?|artikels?|art\.?)\s+(?P<article>{ARTICLE_PART})(?![\w/-]|\.\d)",
+    re.I,
+)
+ARTICLE_LIST_TAIL = re.compile(
+    r"\s*(?:[,;&–—-]|\b(?:and|or|et|ou|en|of|und|oder|to|through|à|tot|bis)\b)\s*\d",
     re.I,
 )
 # Inline citations such as "l'article 38" are references. A standalone
@@ -183,9 +190,16 @@ ARTICLE_SOURCE_RE = re.compile(
 PROVISION_HEADING = rf"(?<![\w’'])\b(?:Article|Artikel|Art\.)\s*{ARTICLE_PART}(?![\w/-]|\.\d)"
 PROVISION_BREAK = r"[-–—]{3,}|\bDROIT (?:FUTUR|ACTUEL)\b"
 PROVISION_RE = re.compile(rf"{PROVISION_HEADING}|{PROVISION_BREAK}")
-SECTION_RE = re.compile(
-    rf"{PROVISION_RE.pattern}|\b(?:Tableau|TABEL|Tabelle)\s+(?:[IVX]+|\d+)\b"
+TABLE_ID = r"(?:[IVX]+|\d+)\b"
+TABLE_HEADING = rf"(?i:\b(?:tableau|tabel|tabelle)\s+(?P<table>{TABLE_ID}))"
+TABLE_HEADING_RE = re.compile(TABLE_HEADING)
+SECTION_RE = re.compile(rf"{PROVISION_RE.pattern}|{TABLE_HEADING}")
+SOURCE_TABLE_RE = re.compile(rf"\btable\s+(?P<table>{TABLE_ID})", re.I)
+SOURCE_SUBCLAUSE_RE = re.compile(
+    rf"\b(?:article|and)\s+{ARTICLE_PART}(?:\((?P<item>\d+)\))?\((?P<letter>[a-z])\)", re.I,
 )
+SUBCLAUSE_ITEM_RE = re.compile(r"(?:^|(?<=[\s:;]))(?:(?P<item>\d+)\s*°|(?P<letter>[a-z])\))")
+TABLE_SCOPE_BREAK_RE = re.compile(rf"{PROVISION_RE.pattern}|§\s*\d+(?:/\d+)*(?:er)?\b")
 ITEM_RE = re.compile(
     r"(?<!\w)(?:\d+\s*°|[a-z]\)|§\s*\d+(?:/\d+)*(?:er)?)(?!\w)"
 )
@@ -222,17 +236,36 @@ REFERENCE_DATE_RE = re.compile(
     rf"\b(?:au|op|zum|am|as at|reference date(?: of)?|date de référence(?: du)?)\s+(?P<date>{DATE_TEXT})",
     re.I,
 )
+EVENT_SUBJECT = (
+    r"nés?|nées?|naissances?|births?|born|décès|death|actes? authentiques?|immatricul\w*|inscri\w*"
+    r"|geboren|geboorten?|ingeschreven|geburten?"
+)
 CONDITION_DATE_RE = re.compile(
     rf"\b(?:na|vóór|voor|après|avant|since|after|before|nach|vor)\s+(?:le |den |dem )?{DATE_TEXT}"
     rf"|\b(?:admissibilité|admission|toelating|zulassung)\b[^.;\n]{{0,100}}?\b(?:en|in|im)\s+{YEAR}"
-    rf"|\b(?:nés?|nées?|décès|actes? authentiques?|immatricul\w*|inscri\w*|geboren|ingeschreven)\b"
-    rf"[^.;\n]{{0,45}}?\b(?:[àa] compter du|[àa] partir du|vanaf)\s+{DATE_TEXT}",
+    rf"|\b(?:{EVENT_SUBJECT})\b"
+    rf"[^.;\n]{{0,45}}?\b(?:from|as of|on or after|[àa] compter du|[àa] partir du|vanaf|ab dem|ab)\s+{DATE_TEXT}",
+    re.I,
+)
+EVENT_YEAR_RE = re.compile(
+    rf"\b(?:births|born|naissances|nés?|nées?|geboren|geboorten|geburten)\b[^.;\n]{{0,45}}?"
+    rf"\b(?:in|during|en|pendant|im|tijdens)\s+(?:(?:the )?(?:calendar year|année civile|kalenderjaar)\s+)?{YEAR}\b",
     re.I,
 )
 EVENT_RE = re.compile(
-    r"\b(?:nés?|nées?|naissance|décès|survenu\w*|admissibilité|admission|actes? authentiques?"
-    r"|immatricul\w*|inscri\w*|geboren|ingeschreven|inschrijving|registration|born|death"
-    r"|geburt|zugelassen|zulassung)\b", re.I,
+    rf"\b(?:{EVENT_SUBJECT}|survenu\w*|admissibilité|admission|inschrijving|registration|zugelassen|zulassung)\b",
+    re.I,
+)
+MODEL_DATE_RE = re.compile(
+    r"\bback[- ]?dat(?:e[ds]?|ing)\b"
+    r"|\b(?:effective|start) date\b[^.;\n]{0,60}\b(?:EUROMOD|BELMOD|model)\b"
+    r"|\b(?:EUROMOD|BELMOD)\b[^.;\n]{0,60}\b(?:effective|start) date\b",
+    re.I,
+)
+INDIVIDUAL_DECISION_RE = re.compile(
+    r"(?:^|/)(?:case-law|jurisprudence|rechtspraak|judgments?|vonnissen?|rulings?|decisions?)(?:/|$)"
+    r"|(?:^|/)[^/]*\b(?:decision|décision|judgment|ruling|arrêt|vonnis|uitspraak)[-_/]\d",
+    re.I,
 )
 AMOUNT_SCALE_RE = re.compile(rf"/(?:consolidated-)?amount-scale-({YEAR})-(\d{{2}})/")
 ANNUAL_PREMIUM_RE = re.compile(rf"\bannual premium for ({YEAR})[. ]*$", re.I)
@@ -251,6 +284,29 @@ YEAR_RANGE_RE = re.compile(
     rf"\s*,?\s+(?:and|en)\s+{YEAR})\b", re.I,
 )
 YEAR_RANGE_ID_RE = re.compile(rf"(?:^|_)(?P<first>{YEAR})_(?P<last>{YEAR})(?:_|$)")
+SCOPED_YEAR_RE = re.compile(
+    r"\b(?:(?P<calendar>calendar years?|années? civiles?|kalenderjaar|kalenderjaren|kalenderjahr)"
+    r"|(?P<income>income years?|années? (?:de|des) revenus|inkomstenjaar|inkomstenjaren)"
+    r"|(?P<assessment>assessment years?|exercices? d['’]imposition|aanslagjaar|aanslagjaren))\b"
+    rf"(?:[\"”»]\s+est complétée par)?\s*[:\"“«]?\s*(?P<year>{YEAR})\b", re.I,
+)
+SCOPED_YEAR_RANGE_TAIL = re.compile(
+    rf"\s*[\"”»]?\s*(?:(?:to\b|through\b|[àa]\b|tot\b|bis\b|and\b|et\b|en\b|,)\s*{YEAR}"
+    rf"|[/–—-]\s*(?:{YEAR}|\d{{2}}))\b", re.I,
+)
+OPEN_YEAR_PREFIX = re.compile(
+    r"\b(?:from|since|as of|starting (?:in|with)|[àa] (?:partir|compter) (?:de|du)|depuis|vanaf|seit|ab)"
+    r"(?: (?:the|het|le))?\s*$", re.I,
+)
+OPEN_YEAR_TAIL = re.compile(
+    r"\s+(?:onwards?|and (?:subsequent|following) years|et suivants?|en volgende|und folgende)\b", re.I,
+)
+PRE_INDEXATION_RE = re.compile(
+    rf"\b(?:(?:before|prior to)(?: the)?|avant(?: l['’]| la)?|v[oó]{{2}}r(?: de)?|vor(?: der)?)\s*"
+    rf"(?:(?P<before>{DATE_TEXT}|(?:{MONTH})\s+{YEAR})\s+)?"
+    rf"(?:indexation|index adjustment|indexering|indexierung)\b"
+    rf"(?:\s+(?:on|of|du|op|vom)\s+(?P<after>{DATE_TEXT}))?", re.I,
+)
 UNREADABLE_END_RE = re.compile(
     r"\b(?:valid(?:ity)? (?:through|until)|(?:geldig|geldigheid) tot|valable jusqu['’]au|gültig bis"
     r"|(?:reference years|refertejaren)\s+[12]\d{3}\b)", re.I,
@@ -273,6 +329,28 @@ VEHICLE_AGE = "wallonia_tmc_vehicle_age_factor_scalar_limit"
 # to paragraph 2 D and E (aircraft and boats). The detached clips below
 # instead contain an item label, a drone-law reference, or a nautical age.
 VEHICLE_OTHER_RATES = re.compile(r"3° la taxe fixée au paragraphe 2, D et E", re.I)
+WALLOON_GIFT_SCALAR = re.compile(
+    r"wallonia_gift_tax_immovable_(?P<group>direct_spouse_or_legal_cohabitant|other)"
+    r"_tax_scalar_limit(?:_(?P<index>\d+))?"
+)
+WALLOON_GIFT_HEADER = re.compile(
+    r"Tranche de la donation Ligne directe, entre époux et entre cohabitants légaux\s*$", re.I,
+)
+GIFT_ROW_AMOUNT = r"\d[\d.,]*"
+GIFT_ROW = re.compile(
+    rf"\s*(?:(?P<lower>{GIFT_ROW_AMOUNT})\s+|(?P<top>Au-delà de)\s+)"
+    rf"(?P<upper>{GIFT_ROW_AMOUNT})\s+"
+    rf"(?P<direct>\d+)\s+(?:-|{GIFT_ROW_AMOUNT})\s+"
+    rf"(?P<other>\d+)\s+(?:-|{GIFT_ROW_AMOUNT})(?=\s|$)", re.I,
+)
+MOVABLE_GIFT = re.compile(r"\bdonations? de biens meubles\b", re.I)
+GIFT_DIRECT_LINE = re.compile(r"\b(?:en ligne directe|in de rechte lijn)\b", re.I)
+GIFT_OTHER_PERSON = re.compile(r"\b(?:d[’']autres personnes|alle andere personen)\b", re.I)
+BRUSSELS_BASE_BENEFIT_AGE = re.compile(
+    r"brussels_family_benefits_(?:under_(?P<limit>\d+)|(?P<first>\d+)_to_(?P<last>\d+))"
+    r"(?P<education>_higher_education|_other)?_monthly_amount"
+)
+SOURCE_MATRIX_RE = re.compile(r"\b(?:[a-z]+/)+[a-z]+\s+table\b", re.I)
 REVIEWED_ROLES.update({
     f"{VEHICLE_AGE}_3": r"4° 2 478,00 euros pour tous les autres aéronefs",
     f"{VEHICLE_AGE}_5": r"aéronefs télépilotés.*4° et 5°",
@@ -294,10 +372,10 @@ class Occurrence(NamedTuple):
 def decimal_number(token: str) -> Decimal:
     if token.lower() in NUMBER_WORDS:
         return NUMBER_WORDS[token.lower()]
-    token = re.sub(r"\s+", "", token)
+    token = re.sub(r"\s+", "", token).replace("−", "-")
     if "," in token:
         token = token.replace(".", "").replace(",", ".")
-    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", token):
+    elif re.fullmatch(r"[+-]?\d{1,3}(?:\.\d{3})+", token):
         token = token.replace(".", "")
     return Decimal(token)
 
@@ -309,6 +387,9 @@ def occurrences(excerpt: str, value: Decimal, rule: dict) -> list[Occurrence]:
     for m in re.finditer(r"<[^<>]*>", excerpt):
         masked.append(m.span())
 
+    bullets = {m.start("dash") for m in LIST_BULLET.finditer(excerpt)}
+    if len(bullets) < 2:
+        bullets.clear()
     table_rates = set()
     if table := FOUR_COLUMN_RATES.search(excerpt):
         # The flattened Belgian gift-tax table explicitly labels percentage
@@ -320,19 +401,26 @@ def occurrences(excerpt: str, value: Decimal, rule: dict) -> list[Occurrence]:
     found = []
     for m in NUMBER_RE.finditer(excerpt):
         if not any(start < m.end() and m.start() < end for start, end in masked):
-            numeric = decimal_number(m[0])
+            start = m.start()
+            table_rate = m.start("numeral") in table_rates
+            token = m[0]
+            if marker := m["sign"]:
+                # List bullets, table placeholders and arithmetic operators
+                # separate tokens without changing the operand's sign.
+                table_placeholder = table_rate and marker.startswith("-") and len(marker) > 1
+                if table_placeholder or start in bullets or ARITHMETIC_OPERAND_BEFORE.search(excerpt[:start]):
+                    start, token = m.start("numeral"), m["numeral"]
+            numeric = decimal_number(token)
             after = excerpt[m.end():]
             unit = None
-            if m.start() in table_rates or PERCENT_AFTER.match(after):
+            if table_rate or PERCENT_AFTER.match(after):
                 unit = "rate"
-            elif MONEY_AFTER.match(after) or MONEY_BEFORE.search(excerpt[:m.start()]):
+                sign, digits, exponent = numeric.as_tuple()
+                numeric = Decimal((sign, digits, exponent - 2))
+            elif MONEY_AFTER.match(after) or MONEY_BEFORE.search(excerpt[:start]):
                 unit = "money"
-            sign, digits, exponent = numeric.as_tuple()
-            ratio = Decimal((sign, digits, exponent - 2)) if unit == "rate" else None
-            if numeric == value or ratio == value:
-                found.append(Occurrence(*m.span(), unit))
-            elif value < 0 and numeric == -value and excerpt[:m.start()].endswith("-"):
-                found.append(Occurrence(*m.span(), unit))
+            if numeric == value:
+                found.append(Occurrence(start, m.end(), unit))
     return found
 
 
@@ -368,20 +456,37 @@ def parse_date(literal: str) -> date | None:
         return None
 
 
-def article_reference(citation: str, rule_source: str) -> str | None:
+def article_reference(citation: str, rule_source: str, excerpt: str = "") -> str | None:
     if locator := ARTICLE_LOCATOR.search(citation):
         match = ARTICLE_PATH_RE.match(citation, locator.end())
         return f"article {match['article'].lower()}" if match else None
-    if match := ARTICLE_SOURCE_RE.search(rule_source):
-        # A list of articles does not identify the article that states the
-        # value in an unlabelled citation block.
-        if not re.match(r"(?:articles|artikels)\b", match[0], re.I):
-            return f"article {match['article'].lower()}"
-    return None
+    # A reference list cannot identify which provision governs an unlabelled block.
+    references = list(ARTICLE_SOURCE_RE.finditer(rule_source))
+    if len(references) == 2:
+        enacting, inserted = references
+        # A source that names an amending article and the provision it inserts
+        # identifies only one article of the cited amending instrument.
+        if rule_source[enacting.end():inserted.start()].strip().lower() == "inserting":
+            references = [enacting]
+    if len(references) != 1:
+        return None
+    reference = references[0]
+    if reference["label"].lower() in ("articles", "artikels") or ARTICLE_LIST_TAIL.match(
+        rule_source, reference.end()
+    ):
+        return None
+    article = reference["article"].lower()
+    for heading in PROVISION_RE.finditer(excerpt):
+        if (number := re.search(ARTICLE_PART, heading[0], re.I)) and number[0].lower() != article:
+            return None
+    return f"article {article}"
 
 
 def has_condition_date(text: str, found: list[Occurrence]) -> bool:
-    for match in CONDITION_DATE_RE.finditer(text):
+    indexation = list(PRE_INDEXATION_RE.finditer(text))
+    for match in (*CONDITION_DATE_RE.finditer(text), *EVENT_YEAR_RE.finditer(text)):
+        if any(window.start() <= match.start() and match.end() <= window.end() for window in indexation):
+            continue
         low, high = clause_bounds(text, match.start())
         if not EVENT_RE.search(text[low:high]):
             continue
@@ -399,6 +504,9 @@ def has_condition_date(text: str, found: list[Occurrence]) -> bool:
 def date_reason(
     rule_source: str, citation: str, excerpt: str, found: list[Occurrence], start: date
 ) -> str | None:
+    if has_condition_date(rule_source, []) or has_condition_date(excerpt, found):
+        return "condition_date"
+
     source_dates = {parse_date(m["date"]) for m in START_DATE_RE.finditer(rule_source)}
     if scale := AMOUNT_SCALE_RE.search(citation):
         source_dates.add(iso_date(f"{scale[1]}-{scale[2]}-01"))
@@ -407,14 +515,11 @@ def date_reason(
     if source_dates - {None, start}:
         return "stated_start_date_mismatch"
 
-    if has_condition_date(rule_source, []) or has_condition_date(excerpt, found):
-        return "condition_date"
-
     heading_dates = []
     notes = list(re.finditer(r"<[^<>]*>", excerpt))
     all_starts = list(START_DATE_RE.finditer(excerpt))
     dates = [match.span() for match in DATE_RE.finditer(excerpt)]
-    numerals = [match for match in NUMBER_RE.finditer(excerpt) if match[0][0].isdigit()
+    numerals = [match for match in NUMBER_RE.finditer(excerpt) if match["numeral"] is not None
                 and not any(begin < match.end() and match.start() < end for begin, end in dates)]
     for match in all_starts:
         stated = parse_date(match["date"])
@@ -518,6 +623,90 @@ def unit_context_agrees(rule: dict, value: Decimal, excerpt: str, occurrence: Oc
     return True
 
 
+def subclause_agrees(rule_source: str, prefix: str) -> bool:
+    expected = {(m["item"], m["letter"].lower()) for m in SOURCE_SUBCLAUSE_RE.finditer(rule_source)}
+    if not expected:
+        return True
+    item, letter = None, None
+    for match in SUBCLAUSE_ITEM_RE.finditer(prefix):
+        if match["item"]:
+            item, letter = match["item"], None
+        else:
+            letter = match["letter"]
+    return (item, letter) in expected
+
+
+def walloon_gift_cell_agrees(
+    scalar: re.Match[str], rule_source: str, excerpt: str, occurrence: Occurrence,
+) -> bool:
+    table = FOUR_COLUMN_RATES.search(excerpt)
+    if table is None or not WALLOON_GIFT_HEADER.search(excerpt, 0, table.start()):
+        return False
+    rows = []
+    position = table.start("rows")
+    while row := GIFT_ROW.match(excerpt, position, table.end("rows")):
+        rows.append(row)
+        position = row.end()
+    if excerpt[position:table.end("rows")].strip() or len(rows) != 4:
+        return False
+    if any(row["top"] for row in rows[:-1]) or not rows[-1]["top"]:
+        return False
+
+    # The flattened Walloon gift ladders reference these four scalar
+    # positions as the respective marginal rates in source-table order.
+    rate_indices = (2, 4, 7, 9)
+    index = int(scalar["index"] or "1")
+    if index not in rate_indices or occurrence.unit != "rate":
+        return False
+    column = "other" if "other-person column" in rule_source else "direct"
+    if (scalar["group"] == "other") != (column == "other"):
+        return False
+    return occurrence.start == rows[rate_indices.index(index)].start(column)
+
+
+def brussels_age_row_agrees(row: re.Match[str], excerpt: str, occurrence: Occurrence) -> bool:
+    first, last = (0, int(row["limit"]) - 1) if row["limit"] else (row["first"], row["last"])
+    low, high = clause_bounds(excerpt, occurrence.start)
+    age = rf"\bpour un enfant bénéficiaire de {first} à {last} ans\b"
+    following = excerpt[occurrence.end:high]
+    if row["education"] == "_other":
+        return bool(re.search(age, excerpt[low:occurrence.start], re.I) and re.search(
+            r"\bsi cette dernière condition n['’]est pas remplie\b", following, re.I,
+        ))
+    if not re.match(rf"\s*{CURRENCY}\s+{age}", following, re.I):
+        return False
+    return row["education"] is None or bool(re.search(r"\binscrit dans l['’]enseignement supérieur\b", following, re.I))
+
+
+def governing_role_agrees(rule: dict, excerpt: str, occurrence: Occurrence) -> bool:
+    source, name = rule["source"], rule["name"]
+    plain = re.sub(r"<[^<>]*>", lambda m: " " * len(m[0]), excerpt)
+    prior = list(TABLE_SCOPE_BREAK_RE.finditer(plain, 0, occurrence.start))
+    start = prior[-1].end() if prior else 0
+    prefix = plain[start:occurrence.start]
+    if not subclause_agrees(source, prefix):
+        return False
+    if row := BRUSSELS_BASE_BENEFIT_AGE.fullmatch(name):
+        return brussels_age_row_agrees(row, plain, occurrence)
+
+    # Only a preceding heading in the same provision can label a table cell.
+    tables = list(TABLE_HEADING_RE.finditer(prefix))
+    expected_table = SOURCE_TABLE_RE.search(source)
+    if expected_table and (not tables or tables[-1]["table"].upper() != expected_table["table"].upper()):
+        return False
+    if scalar := WALLOON_GIFT_SCALAR.fullmatch(name):
+        return walloon_gift_cell_agrees(scalar, source, plain, occurrence)
+    if (expected_table or SOURCE_MATRIX_RE.search(source) or re.search(r"\bcolumn\b", source, re.I)
+            or "_gift_tax_immovable_" in name):
+        # The associated row and column must be recoverable from the proof.
+        return False
+    if "_gift_tax_movable_" in name:
+        low, high = clause_bounds(plain, occurrence.start)
+        group = GIFT_OTHER_PERSON if "_other_" in name or name.endswith("_scalar_limit_2") else GIFT_DIRECT_LINE
+        return MOVABLE_GIFT.search(prefix) is not None and group.search(plain[low:high]) is not None
+    return True
+
+
 def role_reason(
     rule: dict, value: Decimal, citation: str, article: str | None, excerpt: str, found: list[Occurrence],
 ) -> str | None:
@@ -533,12 +722,14 @@ def role_reason(
     occurrence = found[0]
     if not unit_context_agrees(rule, value, excerpt, occurrence):
         return "unit_context_mismatch"
+    if not governing_role_agrees(rule, excerpt, occurrence):
+        return "wrong_role_proof"
     low, high = clause_bounds(excerpt, occurrence.start)
     clause = excerpt[low:high]
     headings = list(SECTION_RE.finditer(excerpt))
     articles = {re.sub(r"\s+", " ", m[0].lower()) for m in headings
                 if re.match(r"(?:Article|Artikel|Art\.)", m[0])}
-    tables = {m[0] for m in headings if re.match(r"(?:Tableau|TABEL|Tabelle)", m[0])}
+    tables = {m["table"].upper() for m in headings if m["table"]}
     if len(articles) > 1 or len(tables) > 1:
         return "mixed_excerpt"
     if article is not None and ARTICLE_LOCATOR.search(citation) and articles:
@@ -553,6 +744,34 @@ def role_reason(
         return None
     words = re.sub(rf"{PERCENT}|{CURRENCY}", "", clause, flags=re.I)
     return None if re.search(r"[^\W\d_]{3}", words) else "ambiguous_excerpt"
+
+
+def scoped_year_end(parts: tuple[str, ...], start: date) -> date | str | None:
+    """Resolve single-year labels to the timeline's calendar axis."""
+    years = {kind: set() for kind in ("calendar", "income", "assessment")}
+    for part in parts:
+        for match in SCOPED_YEAR_RE.finditer(part):
+            if SCOPED_YEAR_RANGE_TAIL.match(part, match.end()):
+                return "unreadable_validity_window"
+            if OPEN_YEAR_PREFIX.search(part[:match.start()]) or OPEN_YEAR_TAIL.match(part, match.end()):
+                continue
+            kind = next(kind for kind in years if match[kind] is not None)
+            years[kind].add(int(match["year"]))
+
+    if any(len(labels) > 1 for labels in years.values()):
+        return "unreadable_validity_window"
+    calendar, income, assessment = (next(iter(labels), None) for labels in years.values())
+    if income is not None:
+        # A paired assessment year names the filing period for this income year.
+        if assessment is not None and assessment != income + 1:
+            return "unreadable_validity_window"
+        assessment = None
+    applicable = {calendar, income, assessment} - {None}
+    if not applicable:
+        return None
+    if applicable != {start.year}:
+        return "unreadable_validity_window"
+    return date(start.year, 12, 31)
 
 
 def documented_end(
@@ -598,6 +817,19 @@ def documented_end(
         ends.append(date(last, 12, 31))
     if schedule and not ends:
         return "unreadable_validity_window"
+
+    year_end = scoped_year_end(text, start)
+    if isinstance(year_end, str):
+        return year_end
+    if year_end is not None:
+        ends.append(year_end)
+    for part in text:
+        for cutoff in PRE_INDEXATION_RE.finditer(part):
+            day = parse_date(cutoff["before"] or cutoff["after"] or "")
+            if day is None:
+                return "unreadable_validity_window"
+            ends.append(day - timedelta(days=1))
+
     if ends and min(ends) < start:
         return "unreadable_validity_window"
     return min(ends, default=None)
@@ -762,6 +994,8 @@ def classify_version(
     rule_source = rule.get("source")
     if not isinstance(rule_source, str) or not rule_source.strip():
         return "missing_rule_source"
+    if MODEL_DATE_RE.search(rule_source):
+        return "model_backdate"
 
     reasons = set()
     for atom in proof_atoms(rule):
@@ -772,9 +1006,12 @@ def classify_version(
         citation = source.get("corpus_citation_path") if excerpt is not None else None
         if not isinstance(citation, str) or not citation.strip():
             continue
+        if INDIVIDUAL_DECISION_RE.search(citation):
+            reasons.add("individual_decision_proof")
+            continue
         if cutover:
             return "transition_constant"
-        article = article_reference(citation, rule_source)
+        article = article_reference(citation, rule_source, excerpt)
         found = occurrences(excerpt, Decimal(value), rule)
         reason = date_reason(rule_source, citation, excerpt, found, start)
         if reason is None:
@@ -790,7 +1027,7 @@ def classify_version(
         reasons.add(reason)
 
     for reason in (
-        "wrong_role_proof", "condition_date", "reference_date_mismatch",
+        "individual_decision_proof", "wrong_role_proof", "condition_date", "reference_date_mismatch",
         "stated_start_date_mismatch", "mixed_excerpt", "unclassified_date_evidence",
         "ambiguous_excerpt", "unit_context_mismatch", "numeric_excerpt_mismatch",
         "missing_article_reference", "unreadable_validity_window",

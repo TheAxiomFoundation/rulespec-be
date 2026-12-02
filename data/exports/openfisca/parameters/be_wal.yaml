@@ -398,7 +398,7 @@ statutes:
           source_module: be-wal/statutes/family_benefits/amounts.yaml
           rule_id: wallonia_family_benefits_income_low_threshold
           provenance:
-            '2020-01-01': &id001 {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/13, article_reference: article
+            '2020-01-01': {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/13, article_reference: article
                 13, excerpt: 'Art. 13. § 1er. L''allocation mensuelle de base visée à l''article 9 est majorée d''un supplément
                 social mensuel de :
 
@@ -411,7 +411,7 @@ statutes:
           source_module: be-wal/statutes/family_benefits/amounts.yaml
           rule_id: wallonia_family_benefits_income_middle_threshold
           provenance:
-            '2020-01-01': &id002 {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/13, article_reference: article
+            '2020-01-01': &id001 {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/13, article_reference: article
                 13, excerpt: 'Art. 13. § 1er. L''allocation mensuelle de base visée à l''article 9 est majorée d''un supplément
                 social mensuel de :
 
@@ -489,30 +489,6 @@ statutes:
 
                 2° 10 euros par enfant lorsque les revenus se situent entre le plafond visé au 1° et 50.000 euros bruts annuels.'}
           unit: EUR
-      wallonia_family_benefits_social_low_income_monthly_amount:
-        values:
-          '2020-01-01': {value: 55}
-        metadata:
-          source_module: be-wal/statutes/family_benefits/amounts.yaml
-          rule_id: wallonia_family_benefits_social_low_income_monthly_amount
-          provenance:
-            '2020-01-01': *id001
-          unit: EUR
-      wallonia_family_benefits_social_middle_income_monthly_amount:
-        values:
-          '2020-01-01': {value: 25}
-        metadata:
-          source_module: be-wal/statutes/family_benefits/amounts.yaml
-          rule_id: wallonia_family_benefits_social_middle_income_monthly_amount
-          provenance:
-            '2020-01-01': {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/13, article_reference: article
-                13, excerpt: '13. § 1er. L''allocation mensuelle de base visée à l''article 9 est majorée d''un supplément
-                social mensuel de :
-
-                1° 55 euros par enfant lorsque les revenus sont inférieurs à 30.386,48 euros bruts annuels;
-
-                2° 25 euros par enfant lorsque les revenus se situent entre le plafond visé au 1° et 50.000 euros bruts annuels.'}
-          unit: EUR
       wallonia_family_benefits_loss_capacity_extra_monthly_amount:
         values:
           '2020-01-01': {value: 10}
@@ -520,7 +496,7 @@ statutes:
           source_module: be-wal/statutes/family_benefits/amounts.yaml
           rule_id: wallonia_family_benefits_loss_capacity_extra_monthly_amount
           provenance:
-            '2020-01-01': *id002
+            '2020-01-01': *id001
           unit: EUR
       wallonia_family_benefits_disabled_household_member_monthly_amount:
         values:
@@ -552,7 +528,7 @@ statutes:
           source_module: be-wal/statutes/family_benefits/amounts.yaml
           rule_id: wallonia_family_benefits_age_supplement_under_5_annual_amount
           provenance:
-            '2020-01-01': &id003 {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/17, article_reference: article
+            '2020-01-01': &id002 {corpus_citation_path: be-wal/statute/decret/2018/02/08/2018201006/article/17, article_reference: article
                 17, excerpt: '17. L''allocation mensuelle de base visée à l''article 9 est majorée d''un supplément d''âge
                 annuel de :
 
@@ -647,7 +623,7 @@ statutes:
           source_module: be-wal/statutes/family_benefits/amounts.yaml
           rule_id: wallonia_family_benefits_age_supplement_annual_amount_scalar_limit
           provenance:
-            '2020-01-01': *id003
+            '2020-01-01': *id002
       wallonia_family_benefits_age_supplement_annual_amount_scalar_limit_2:
         values:
           '2020-01-01': {value: 11}
@@ -667,33 +643,6 @@ statutes:
                 cette date;'}
   gift_tax:
     rate_scale:
-      wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_7:
-        values:
-          '2022-01-01': {value: 0.18}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/gift_tax/rate_scale.yaml
-          rule_id: wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_7
-          provenance:
-            '2022-01-01': &id004 {corpus_citation_path: be-wal/statute/fisconetplus/registration-code/article-131/guid-28aaa269-5a52-4081-b97d-b9a0bb83c305/block-1,
-              article_reference: article 131, excerpt: 'entre cohabitants légaux Entre autres personnes De à inclus a b a
-                b EUR EUR p.c. EUR p.c. EUR 0,01 150.000 3 - 10 - 150.000,01 250.000 9 4.500 20 15.000 250.000,01 450.000
-                18 13.500 30 35.000 Au-delà de 450.000,01 27 49.500 40 95.000 Pour l''application de la présente section,
-                on entend par : - époux ou conjoint : la personne qui, au moment de la donation, était dans une relation de
-                mariage avec le donateur conformément aux dispositions du Livre premier, Titre V, du Code civil , ainsi que
-                la personne qui, au moment de la donation, était dans une relation de mariage avec le donateur conformément
-                au Chapitre III du Code de Droit international privé ; - cohabitant légal : la personne qui, au moment de
-                la donation, était domiciliée avec le donateur et était avec lui dans une relation de cohabitation légale
-                conformément aux dispositions du Livre III, Titre V bis , du Code civil , ainsi que', effective_to: '2027-12-31'}
-      wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_9:
-        values:
-          '2022-01-01': {value: 0.27}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/gift_tax/rate_scale.yaml
-          rule_id: wallonia_gift_tax_immovable_direct_spouse_or_legal_cohabitant_tax_scalar_limit_9
-          provenance:
-            '2022-01-01': *id004
       wallonia_gift_tax_immovable_other_tax_scalar_limit_9:
         values:
           '2022-01-01': {value: 0.40}
@@ -709,282 +658,6 @@ statutes:
                 p.c. EUR 0,01 150.000 3 - 10 - 150.000,01 250.000 9 4.500 20 15.000 250.000,01 450.000 18 13.500 30 35.000
                 Au-delà de 450.000,01 27 49.500 40 95.000 Pour l''application de la présente section, on entend par : -',
               effective_to: '2027-12-31'}
-      wallonia_gift_tax_movable_tax_scalar_limit:
-        values:
-          '2022-01-01': {value: 0.033}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/gift_tax/rate_scale.yaml
-          rule_id: wallonia_gift_tax_movable_tax_scalar_limit
-          provenance:
-            '2022-01-01': &id005 {corpus_citation_path: be-wal/statute/fisconetplus/registration-code/article-131bis/guid-9bac3e5f-2e86-4a74-a79e-6466f91b104d/block-1,
-              article_reference: article 131bis, excerpt: '§ 1 er . Pour les donations entre vifs de biens meubles, il est
-                perçu, sur l''émolument brut de chacun des donataires, un droit de : 1° 3,3 % pour les donations en ligne
-                directe, entre époux et entre cohabitants légaux ; 2° 5,5 % pour les donations à d’autres personnes.', effective_to: '2027-12-31'}
-      wallonia_gift_tax_movable_tax_scalar_limit_2:
-        values:
-          '2022-01-01': {value: 0.055}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/gift_tax/rate_scale.yaml
-          rule_id: wallonia_gift_tax_movable_tax_scalar_limit_2
-          provenance:
-            '2022-01-01': *id005
-  inheritance_tax:
-    rate_scale:
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit:
-        values:
-          '2009-12-23': {value: 12500}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit
-          provenance:
-            '2009-12-23': &id006 {corpus_citation_path: be-wal/statute/fisconetplus/succession-code/article-48/guid-ca2f583c-67d6-4b0a-80fe-9d718adf1a1f/block-1,
-              article_reference: article 48, excerpt: 'inclus a b 0,01 EUR 12.500,00 EUR 15 % - 12.500,01 EUR 25.000,00 EUR
-                18 % 1.875,00 EUR 25.000,01 EUR 75.000,00 EUR 30 % 4.125,00 EUR Au-delà de 75.000 EUR 40 % 19.125,00 EUR -----
-                CHAPITRE VI - Tarif des droits Section première - Tarif général Article 48 (applicable à partir du 23.12.2009)
-                (modifié par l’art 46 du décret du 10.12.2009 (M.B., 23.12.2009). Texte applicable à partir du 23.12.2009
-                (art. 48)) Les droits de succession et de mutation par décès sont perçus sur la part nette de chacun des ayants
-                droit d’après le tarif indiqué dans les tableaux ci ‑ après.', effective_to: '2027-12-31'}
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_3:
-        values:
-          '2009-12-23': {value: 25000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_3
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_12:
-        values:
-          '2009-12-23': {value: 150000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_12
-          provenance:
-            '2009-12-23': &id007 {corpus_citation_path: be-wal/statute/fisconetplus/succession-code/article-48/guid-ca2f583c-67d6-4b0a-80fe-9d718adf1a1f/block-1,
-              article_reference: article 48, excerpt: '48)) Les droits de succession et de mutation par décès sont perçus
-                sur la part nette de chacun des ayants droit d’après le tarif indiqué dans les tableaux ci ‑ après. Ceux ‑
-                ci mentionnent : sous la lettre a : le pourcentage applicable à la tranche correspondante ; sous la lettre
-                b : le montant total de l’impôt sur les tranches précédentes, abstraction faite des abattements prévus à l’
-                article 54 . TABLEAU I Tranche de part nette Ligne directe Entre époux Entre cohabitants légaux de à inclus
-                a b EUR EUR p.c. EUR 0,01 - 12.500,00 3 12.500,01 - 25.000,00 4 375,00 25.000,01 - 50.000,00 5 875,00 50.000,01
-                - 100.000,00 7 2.125,00 100.000,01 - 150.000,00 10 5.625,00 150.000,01 - 200.000,00 14 10.625,00 200.000,01
-                - 250.000,00 18 17.625,00 250.000,01 - 500.000,00 24 26.625,00 Au-delà de 500.000,00 30 86.625,00 TABLEAU
-                II Tranche de part nette Entre frères et sœurs Entre oncles ou tantes et neveux ou nièces Entre toutes autres
-                personnes de à inclus a b a b a b EUR EUR p.c.', effective_to: '2027-12-31'}
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_13:
-        values:
-          '2009-12-23': {value: 0.10}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_13
-          provenance:
-            '2009-12-23': &id008 {corpus_citation_path: be-wal/statute/fisconetplus/succession-code/article-48/guid-ca2f583c-67d6-4b0a-80fe-9d718adf1a1f/block-1,
-              article_reference: article 48, excerpt: 'inclus a b a b 0,01 EUR 12.500,00 EUR 10 % - 13 % 12.500,01 EUR 25.000,00
-                EUR 13 % 1.250,00 EUR 15 % 1.625,00 EUR 25.000,01 EUR 75.000,00 EUR 18 % 2.875,00 EUR 20 % 3.500,00 EUR 75.000,01
-                EUR 175.000,00 EUR 25 % 11.875,00 EUR 28 % 13.500,00 EUR Au-delà de 175.000 EUR 33 % 36.875,00 EUR 35 % 41.500,00
-                EUR TABLEAU III Tranche de part nette Entre toutes autres personnes De à ... inclus a b 0,01 EUR 12.500,00
-                EUR 15 % - 12.500,01 EUR 25.000,00 EUR 18 % 1.875,00 EUR 25.000,01 EUR 75.000,00 EUR 30 % 4.125,00 EUR Au-delà
-                de 75.000 EUR 40 % 19.125,00 EUR ----- CHAPITRE VI - Tarif des droits Section première - Tarif général Article
-                48 (applicable à partir du 23.12.2009) (modifié par l’art 46 du décret du 10.12.2009 (M.B., 23.12.2009). Texte
-                applicable à partir du 23.12.2009 (art. 48)) Les droits de succession et de mutation par décès sont perçus
-                sur la part nette de chacun des ayants droit d’après le tarif indiqué dans les tableaux ci ‑ après.', effective_to: '2027-12-31'}
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_15:
-        values:
-          '2009-12-23': {value: 200000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_15
-          provenance:
-            '2009-12-23': *id007
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_18:
-        values:
-          '2009-12-23': {value: 250000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_18
-          provenance:
-            '2009-12-23': *id007
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_19:
-        values:
-          '2009-12-23': {value: 0.18}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_19
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_24:
-        values:
-          '2009-12-23': {value: 0.30}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_direct_spouse_or_legal_cohabitant_tax_scalar_limit_24
-          provenance:
-            '2009-12-23': &id009 {corpus_citation_path: be-wal/statute/fisconetplus/succession-code/article-48/guid-ca2f583c-67d6-4b0a-80fe-9d718adf1a1f/block-1,
-              article_reference: article 48, excerpt: 'EUR 75.000,00 EUR 30 % 4.125,00 EUR Au-delà de 75.000 EUR 40 % 19.125,00
-                EUR ----- CHAPITRE VI - Tarif des droits Section première - Tarif général Article 48 (applicable à partir
-                du 23.12.2009) (modifié par l’art 46 du décret du 10.12.2009 (M.B., 23.12.2009). Texte applicable à partir
-                du 23.12.2009 (art. 48)) Les droits de succession et de mutation par décès sont perçus sur la part nette de
-                chacun des ayants droit d’après le tarif indiqué dans les tableaux ci ‑ après. Ceux ‑ ci mentionnent :', effective_to: '2027-12-31'}
-      wallonia_inheritance_tax_sibling_tax_scalar_limit:
-        values:
-          '2009-12-23': {value: 12500}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_sibling_tax_scalar_limit
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_sibling_tax_scalar_limit_2:
-        values:
-          '2009-12-23': {value: 0.20}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_sibling_tax_scalar_limit_2
-          provenance:
-            '2009-12-23': *id008
-      wallonia_inheritance_tax_sibling_tax_scalar_limit_3:
-        values:
-          '2009-12-23': {value: 25000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_sibling_tax_scalar_limit_3
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_sibling_tax_scalar_limit_4:
-        values:
-          '2009-12-23': {value: 0.25}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_sibling_tax_scalar_limit_4
-          provenance:
-            '2009-12-23': *id008
-      wallonia_inheritance_tax_sibling_tax_scalar_limit_7:
-        values:
-          '2009-12-23': {value: 0.35}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_sibling_tax_scalar_limit_7
-          provenance:
-            '2009-12-23': *id008
-      wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit:
-        values:
-          '2009-12-23': {value: 12500}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_2:
-        values:
-          '2009-12-23': {value: 0.25}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_2
-          provenance:
-            '2009-12-23': *id008
-      wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_3:
-        values:
-          '2009-12-23': {value: 25000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_3
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_4:
-        values:
-          '2009-12-23': {value: 0.30}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_4
-          provenance:
-            '2009-12-23': *id009
-      wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_7:
-        values:
-          '2009-12-23': {value: 0.40}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_uncle_aunt_nephew_niece_tax_scalar_limit_7
-          provenance:
-            '2009-12-23': *id009
-      wallonia_inheritance_tax_other_tax_scalar_limit:
-        values:
-          '2009-12-23': {value: 12500}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_other_tax_scalar_limit
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_other_tax_scalar_limit_2:
-        values:
-          '2009-12-23': {value: 0.30}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_other_tax_scalar_limit_2
-          provenance:
-            '2009-12-23': *id009
-      wallonia_inheritance_tax_other_tax_scalar_limit_3:
-        values:
-          '2009-12-23': {value: 25000}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_other_tax_scalar_limit_3
-          provenance:
-            '2009-12-23': *id006
-      wallonia_inheritance_tax_other_tax_scalar_limit_4:
-        values:
-          '2009-12-23': {value: 0.35}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_other_tax_scalar_limit_4
-          provenance:
-            '2009-12-23': *id008
-      wallonia_inheritance_tax_other_tax_scalar_limit_10:
-        values:
-          '2009-12-23': {value: 0.80}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_other_tax_scalar_limit_10
-          provenance:
-            '2009-12-23': {corpus_citation_path: be-wal/statute/fisconetplus/succession-code/article-48/guid-ca2f583c-67d6-4b0a-80fe-9d718adf1a1f/block-1,
-              article_reference: article 48, excerpt: 'que le législateur régional wallon ne modifie pas le taux en question,
-                la tranche au-delà de 175.000 EUR doit être imposée à 80 p.c.', effective_to: '2027-12-31'}
-      wallonia_inheritance_tax_other_tax_scalar_limit_12:
-        values:
-          '2009-12-23': {value: 118125}
-          '2028-01-01': {value: null}
-        metadata:
-          source_module: be-wal/statutes/inheritance_tax/rate_scale.yaml
-          rule_id: wallonia_inheritance_tax_other_tax_scalar_limit_12
-          provenance:
-            '2009-12-23': {corpus_citation_path: be-wal/statute/fisconetplus/succession-code/article-48/guid-ca2f583c-67d6-4b0a-80fe-9d718adf1a1f/block-1,
-              article_reference: article 48, excerpt: 'de à inclus a b a b a b EUR EUR p.c. EUR p.c. EUR p.c. EUR 0,01 - 12.500,00
-                20 25 30 12.500,01 - 25.000,00 25 2.500,00 30 3.125,00 35 3.750,00 25.000,01 - 75.000,00 35 5.625,00 40 6.875,00
-                60 8.125,00 75.000,01 - 175.000,00 50 23.125,00 55 26.875,00 80 38.125,00 Au-delà de 175.000,00 65 73.125,00
-                70 81.875,00 80 (1) 118.125,00 (…) ---------- Note : (1) La Cour d’Arbitrage (arrêt n° 107/2005 du 22 juin
-                2005 - M.B., 04.07.2005) a annulé l’article 1 er du Décret du 22.10.2003, en ce qu’il', effective_to: '2027-12-31'}
   vehicle_tax:
     circulation_tax:
       wallonia_circulation_tax_oldtimer_or_minimum_forfait_amount:
@@ -1006,7 +679,7 @@ statutes:
           source_module: be-wal/statutes/vehicle_tax/entry_into_service.yaml
           rule_id: wallonia_tmc_base_amount_by_engine_power_scalar_limit
           provenance:
-            '2026-07-01': &id010 {corpus_citation_path: be-wal/statute/moniteur/decret-2023-09-07/2023046826/tmc/block-1,
+            '2026-07-01': &id003 {corpus_citation_path: be-wal/statute/moniteur/decret-2023-09-07/2023046826/tmc/block-1,
               article_reference: article 98, excerpt: 'Nombre de kilowatts Montant de base en euros De 0 à 70 61,50 De 71
                 à 85 123,00 De 86 à 100 495,00 De 101 à 110 867,00 De 111 à 120 1 239,00 De 121 à 155 2 478,00 Supérieur à
                 155 4 957,00'}
@@ -1017,7 +690,7 @@ statutes:
           source_module: be-wal/statutes/vehicle_tax/entry_into_service.yaml
           rule_id: wallonia_tmc_base_amount_by_engine_power_scalar_limit_5
           provenance:
-            '2026-07-01': *id010
+            '2026-07-01': *id003
       wallonia_tmc_energy_coefficient_scalar_limit_3:
         values:
           '2025-07-01': {value: 249}
